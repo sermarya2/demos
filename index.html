@@ -32,8 +32,13 @@
   /* header sticky */
   .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);transition:padding .25s}
   .top.small{padding:11px 0}
-  .logo{font-weight:800;font-size:1.1rem;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
-  .logo .sq{width:14px;height:14px;background:var(--accent);transition:transform .3s}.logo:hover .sq{transform:rotate(45deg)}
+  .top-r{display:flex;align-items:center;gap:22px}
+  .hcta{white-space:nowrap;box-shadow:0 4px 14px -5px color-mix(in srgb,var(--wa) 70%,transparent)}
+  .mk{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent),var(--accent-ink));box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.22)}
+  .mk svg{width:17px;height:17px;display:block}
+  .logo{font-weight:800;font-size:1.22rem;letter-spacing:-.035em;display:flex;align-items:center;gap:10px}
+  .logo .mk{transition:transform .4s cubic-bezier(.2,.85,.25,1)}.logo:hover .mk{transform:rotate(-12deg) scale(1.06)}
+  .logo .tld{font-family:var(--mono);font-weight:500;font-size:.66rem;letter-spacing:0;color:var(--faint);align-self:flex-end;margin:0 0 4px -4px}
   .nav{display:flex;gap:22px}
   .nav a{font-family:var(--mono);font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;transition:color .15s;position:relative;padding:2px 0}
   .nav a:hover{color:var(--accent)}
@@ -114,6 +119,19 @@
   .reco .match h3{font-weight:800;font-size:1.4rem;letter-spacing:-.02em}
   .reco .match p{color:var(--muted);margin:8px 0 16px;max-width:52ch}
   .reco .acts{display:flex;gap:10px;flex-wrap:wrap}
+  .dxq{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;color:var(--muted);letter-spacing:.04em;margin:20px 0 11px}
+  .dxopts{display:flex;gap:9px;flex-wrap:wrap}
+  .dxopts button{font-size:.9rem;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+  .dxopts button:hover{border-color:var(--accent)}
+  .dxopts button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .dxplan{display:flex;flex-direction:column;gap:13px;margin:6px 0 18px}
+  .dxcard{border:1px solid var(--line-2);border-left:3px solid var(--accent);border-radius:10px;padding:15px 17px;background:var(--panel)}
+  .dxcard .pr{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;color:var(--accent);letter-spacing:.05em}
+  .dxcard h4{font-weight:700;font-size:1.06rem;margin:6px 0 5px;letter-spacing:-.01em}
+  .dxcard .lose{color:var(--muted);font-size:.9rem;margin-bottom:11px;line-height:1.46}
+  .dxcard .fix{font-size:.92rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .dxcard .fix .go{font-family:var(--mono);font-size:.76rem;color:var(--accent);cursor:pointer;border:none;background:none;text-decoration:underline;padding:0}
+  .dxsum{border:1px solid var(--accent);border-radius:12px;padding:18px 20px;background:color-mix(in srgb,var(--accent) 5%,transparent);font-size:.96rem;line-height:1.5}
   .form-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   .form-row input{flex:1;min-width:150px;font-family:inherit;font-size:.92rem;padding:12px 14px;border:1px solid var(--line-2);border-radius:8px;background:var(--paper);color:var(--ink)}
   .link{background:none;border:none;color:var(--accent);font-family:var(--mono);font-size:.8rem;cursor:pointer;padding:8px 0;text-decoration:underline}
@@ -214,6 +232,48 @@
   .rev{display:flex;gap:9px;padding:9px 0;border-bottom:1px dotted var(--line);font-size:.82rem}.rev .s{color:var(--accent);white-space:nowrap}
   .field{margin-bottom:12px}.field input,.field select{width:100%}
   .filebox{border:1px dashed var(--line-2);border-radius:6px;padding:14px;text-align:center;color:var(--muted);font-size:.84rem;cursor:pointer}.filebox:hover{border-color:var(--accent);color:var(--accent)}
+  /* fidelización */
+  .loywrap{display:flex;flex-direction:column;gap:16px}
+  .loycard{border-radius:18px;padding:20px;color:#fff;background:linear-gradient(135deg,#1f8f5f,#0c5c3c);box-shadow:0 18px 40px -18px rgba(0,0,0,.55);position:relative;overflow:hidden;transition:background .5s}
+  .loycard::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .loycard .wal{position:absolute;top:15px;right:15px;font-family:var(--mono);font-size:.56rem;text-transform:uppercase;letter-spacing:.04em;background:rgba(255,255,255,.22);padding:4px 9px;border-radius:999px}
+  .loycard .bz{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;position:relative}
+  .loycard .tier{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;opacity:.85;margin-top:2px;position:relative}
+  .loycard .stamps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px;position:relative}
+  .loycard .stamp{width:32px;height:32px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.55);display:grid;place-items:center;font-size:.95rem;transition:transform .25s,background .25s}
+  .loycard .stamp.on{background:#fff;color:#0c5c3c;border-style:solid;border-color:#fff}
+  .loycard .stamp.pop{transform:scale(1.28)}
+  .loycard .rw{font-size:.88rem;position:relative;min-height:1.3em}
+  .loycard.done{background:linear-gradient(135deg,#e0a21b,#b9770f)}
+  .loycard.done .stamp.on{color:#b9770f}
+  .qrbox{background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:7px;color:#141412;flex:none}
+  /* antes / después */
+  .ad-h{text-align:center;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;color:var(--muted);letter-spacing:.04em;margin:46px 0 -4px}
+  .ad{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 10px}
+  .ad .col{border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,28px);background:var(--panel)}
+  .ad .col.now{background:var(--paper)}
+  .ad .col.trato{border-color:var(--accent);box-shadow:0 22px 54px -32px rgba(224,36,27,.45)}
+  .ad h3{font-size:.74rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px}
+  .ad .col.now h3{color:var(--muted)}
+  .ad .col.trato h3{color:var(--accent)}
+  .ad ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+  .ad li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:.96rem;line-height:1.42;align-items:start}
+  .ad li .ic{font-weight:700;line-height:1.42}
+  .ad .now li{color:var(--muted)}
+  .ad .now .ic{color:var(--faint)}
+  .ad .trato .ic{color:var(--green)}
+  @media(max-width:620px){.ad{grid-template-columns:1fr}}
+  /* faq */
+  .faq{margin-top:64px}
+  .faq .fq-h{font-weight:800;font-size:clamp(1.5rem,3.4vw,2.2rem);letter-spacing:-.025em;margin-bottom:8px}
+  .faq .fq-s{color:var(--muted);margin-bottom:22px;max-width:52ch}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;list-style:none;padding:18px 38px 18px 2px;font-weight:600;font-size:1.05rem;position:relative;transition:color .15s}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:hover{color:var(--accent)}
+  .faq summary::after{content:"+";position:absolute;right:6px;top:16px;font-family:var(--mono);font-size:1.3rem;color:var(--accent)}
+  .faq details[open] summary::after{content:"–"}
+  .faq .fq-a{padding:0 38px 20px 2px;color:var(--muted);font-size:.96rem;line-height:1.55;max-width:70ch}
   /* contacto */
   .contact{margin-top:64px;padding:clamp(32px,5vw,52px);border-radius:18px;background:#17150f;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.07);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
   .contact::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
@@ -243,10 +303,14 @@
   .pstep h3{font-weight:700;font-size:1.15rem;letter-spacing:-.01em;margin:6px 0}
   .pstep p{color:var(--muted);font-size:.92rem}
   .mcta{display:none}
+  .midcta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:34px 0 0;padding:clamp(22px,3vw,30px) clamp(22px,3vw,32px);border:1px solid var(--line-2);border-radius:16px;background:var(--panel);box-shadow:0 14px 40px -28px rgba(20,22,15,.4)}
+  .midcta b{display:block;font-size:1.18rem;letter-spacing:-.015em}
+  .midcta span{display:block;color:var(--muted);font-size:.92rem;margin-top:6px;max-width:54ch}
+  @media(max-width:700px){.hcta{display:none}}
   @media(max-width:700px){.proc-grid{grid-template-columns:1fr;gap:18px}.mcta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--wa);color:#fff;text-align:center;padding:15px;border-radius:12px;font-weight:700;box-shadow:0 12px 34px -12px rgba(0,0,0,.55)}body{padding-bottom:78px}}
   footer{border-top:1px solid var(--line);padding:40px 0 48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
   footer .brand{font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:9px;margin-bottom:10px}
-  footer .brand .sq{width:13px;height:13px;background:var(--accent)}
+  footer .brand .mk{width:27px;height:27px;border-radius:8px}footer .brand .mk svg{width:15px;height:15px}
   footer p{color:var(--muted);font-size:.86rem;max-width:34ch}
   footer h5{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;color:var(--faint);letter-spacing:.05em;margin-bottom:12px}
   footer ul{list-style:none;display:flex;flex-direction:column;gap:7px}
@@ -272,8 +336,8 @@
 <div id="prog"></div>
 <div class="wrap">
   <header class="top" id="top">
-    <div class="logo"><span class="sq"></span>[MARCA]</div>
-    <nav class="nav"><a href="#soluciones" data-nav>Soluciones</a><a href="#diag" data-nav>Diagnóstico</a><a href="#contacto" data-nav>Contacto</a></nav>
+    <div class="logo"><span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#fff" stroke-width="2.1" opacity=".5"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg></span>Cúspide<span class="tld">.co</span></div>
+    <div class="top-r"><nav class="nav"><a href="#soluciones" data-nav>Soluciones</a><a href="#diag" data-nav>Diagnóstico</a><a href="#faq" data-nav>Preguntas</a><a href="#contacto" data-nav>Contacto</a></nav><a class="btn sm wa hcta" id="h-wa" target="_blank" rel="noopener">Escríbanos</a></div>
   </header>
 
   <div class="catalog" id="catalog">
@@ -283,7 +347,7 @@
         <h1 class="reveal r2">Su negocio pierde clientes por todo lo que <em>no alcanza a hacer</em>.</h1>
         <p class="reveal r3">Una llamada que no entra, una cita que se olvida, una cotización sin seguimiento, un cobro que nadie persiguió. Lo resolvemos por usted, a su medida. Elija el que más le suena y véalo funcionando.</p>
         <div class="verbs reveal r4"><span>Responde</span><span>Agenda</span><span>Cotiza</span><span>Vende</span><span>Cobra</span><span>Mide</span></div>
-        <div class="cta-row reveal r4"><a class="btn big" href="#soluciones" data-nav>Ver las soluciones</a><a class="btn big ghost" href="#diag" data-nav>Diagnóstico en 20 s</a></div>
+        <div class="cta-row reveal r4"><a class="btn big" href="#soluciones" data-nav>Ver las soluciones</a><a class="btn big ghost" href="#diag" data-nav>Diagnóstico gratis</a></div>
         <div class="trust reveal r4"><span>&#10003; Sin compromiso</span><span>&#10003; Lo construimos nosotros</span><span>&#10003; No cambia cómo trabaja hoy</span></div>
       </div>
       <div class="hero-r reveal r3">
@@ -296,20 +360,47 @@
     </section>
 
     <section class="stats">
-      <div class="s ro"><div class="n">62%</div><div class="t">de las llamadas a negocios locales quedan sin contestar.</div></div>
-      <div class="s ro"><div class="n">85%</div><div class="t">de quien no logra hablar no vuelve a llamar.</div></div>
-      <div class="s ro"><div class="n">24/7</div><div class="t">responder al instante, también de noche, sin sumar personal.</div></div>
+      <div class="s ro"><div class="n">75%</div><div class="t">de las webs que revisamos en su sector no dejan reservar online.</div></div>
+      <div class="s ro"><div class="n">69%</div><div class="t">no muestran precios claros, y quien no los ve se va con otro.</div></div>
+      <div class="s ro"><div class="n">39%</div><div class="t">no tienen WhatsApp en la web, justo el canal que su cliente ya usa.</div></div>
+    </section>
+
+    <div class="ad-h">Cómo cambia su día a día</div>
+    <section class="ad" id="cambio">
+      <div class="col now">
+        <h3>Hoy, sin ayuda</h3>
+        <ul>
+          <li><span class="ic">✕</span><span>Mensajes y llamadas que no se alcanzan a contestar; el cliente se va con otro.</span></li>
+          <li><span class="ic">✕</span><span>Citas que se olvidan y huecos que quedan vacíos.</span></li>
+          <li><span class="ic">✕</span><span>«¿Cuánto cuesta?» sin responder a tiempo, o con precios poco claros.</span></li>
+          <li><span class="ic">✕</span><span>Usted y su equipo persiguiéndolo todo a mano, también fuera de hora.</span></li>
+        </ul>
+      </div>
+      <div class="col trato">
+        <h3>Con Cúspide</h3>
+        <ul>
+          <li><span class="ic">✓</span><span>Responde al instante por WhatsApp, de día y de noche, y agenda ahí mismo.</span></li>
+          <li><span class="ic">✓</span><span>Confirma y recuerda cada cita; si alguien cancela, ofrece el hueco solo.</span></li>
+          <li><span class="ic">✓</span><span>Da precios e información claros al momento, siempre iguales.</span></li>
+          <li><span class="ic">✓</span><span>Trabaja solo, conectado a lo que ya usa. Usted solo ve los resultados.</span></li>
+        </ul>
+      </div>
     </section>
 
     <div class="cat-head" id="soluciones">
-      <span class="mono">Diez soluciones · diez problemas reales</span>
+      <span class="mono">Una solución para cada problema real</span>
       <span class="mono">Toque una para ver su demo →</span>
     </div>
     <div class="list" id="list"></div>
 
+    <section class="midcta">
+      <div><b>¿Alguna le suena a su negocio?</b><span>Le preparamos un ejemplo con su caso, sin compromiso, y le mostramos cómo se vería funcionando.</span></div>
+      <a class="btn big wa" id="mid-wa" target="_blank" rel="noopener">Hablar por WhatsApp →</a>
+    </section>
+
     <section class="diag" id="diag">
-      <div class="k">Diagnóstico en 20 segundos</div>
-      <h2>Cuéntenos su problema y le decimos <em>qué encaja</em>.</h2>
+      <div class="k">Diagnóstico gratis de su negocio</div>
+      <h2>Díganos cómo está hoy y le mostramos, punto por punto, <em>qué arreglar y cómo</em>.</h2>
       <div class="stepwrap" id="diag-step"></div>
     </section>
 
@@ -323,6 +414,17 @@
       </div>
     </section>
 
+    <section class="faq" id="faq">
+      <div class="fq-h">Preguntas que suelen hacernos</div>
+      <div class="fq-s">Sin compromiso y sin tecnicismos. Si tiene otra duda, escríbanos y se la resolvemos.</div>
+      <details><summary>¿Esto cambia cómo trabajo hoy?</summary><div class="fq-a">No le cambia la forma de trabajar. Se conecta a lo que ya usa —su WhatsApp, su web, su agenda— y hace por detrás las tareas repetitivas que hoy le quitan tiempo: contestar, recordar citas, hacer seguimiento, cobrar. Usted sigue atendiendo igual, pero llega a todo y deja de perder clientes por lo que no alcanza a hacer.</div></details>
+      <details><summary>¿Tengo que instalar algo o aprender a usarlo?</summary><div class="fq-a">No tiene que instalar nada ni aprender ninguna herramienta nueva. Lo montamos y lo dejamos funcionando nosotros, sobre lo que usted ya tiene. Si quiere, cada mañana le llega un resumen de lo que pasó; y si prefiere no mirar nada, simplemente verá los resultados en su negocio.</div></details>
+      <details><summary>No soy de tecnología, ¿es para mí?</summary><div class="fq-a">Está pensado justo para eso. La idea es que usted no toque la parte técnica: de eso nos encargamos nosotros de principio a fin. Se lo explicamos en su idioma, sin palabras raras y con ejemplos de su propio negocio, para que en todo momento sepa qué hace y para qué sirve.</div></details>
+      <details><summary>¿Cuánto tarda en estar funcionando?</summary><div class="fq-a">Pocas semanas, y lo nota antes de lo que cree: en los primeros días ya le enseñamos un ejemplo montado con su propio negocio, para que lo vea funcionando antes de decidir nada. A partir de ahí lo construimos a su medida, lo ponemos en marcha y lo afinamos con usted hasta que quede redondo. Preferimos hacerlo bien y que funcione desde el primer día, en lugar de correr y que falle.</div></details>
+      <details><summary>¿Qué necesitan de mí para empezar?</summary><div class="fq-a">Muy poco: una charla corta para entender cómo trabaja y acceso a lo que ya usa (su WhatsApp, su web o su agenda). El resto lo llevamos nosotros. Usted solo valida que todo encaje con la forma en que atiende a sus clientes.</div></details>
+      <details><summary>¿Y los datos de mis clientes?</summary><div class="fq-a">Son suyos y siguen siendo suyos. Trabajamos solo con la información de su negocio y para su negocio, de forma privada y segura. Nunca la usamos para otra cosa ni la compartimos con terceros.</div></details>
+    </section>
+
     <section class="contact" id="contacto">
       <div>
         <h2>Hablemos de <em>su caso</em>.</h2>
@@ -330,7 +432,7 @@
       </div>
       <div class="acts">
         <a class="wa" id="c-wa" target="_blank" rel="noopener"><span><span class="l">Escríbanos por WhatsApp</span><br><span class="s">respondemos rápido</span></span><span class="ar">→</span></a>
-        <a id="c-mail" href="#"><span><span class="l">Correo</span><br><span class="s">hola@[DOMINIO]</span></span><span class="ar">→</span></a>
+        <a id="c-mail" href="#"><span><span class="l">Correo</span><br><span class="s">hola@cuspide.co</span></span><span class="ar">→</span></a>
       </div>
     </section>
   </div>
@@ -358,19 +460,19 @@
   <a class="mcta" id="mcta" target="_blank" rel="noopener">Escríbanos por WhatsApp &#8594;</a>
   <footer>
     <div>
-      <div class="brand"><span class="sq"></span>[MARCA]</div>
+      <div class="brand"><span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#fff" stroke-width="2.1" opacity=".5"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg></span>Cúspide</div>
       <p>Automatización a medida para que su negocio atienda, venda y no pierda clientes.</p>
     </div>
     <div><h5>Soluciones</h5><ul id="f-sol"></ul></div>
     <div><h5>Contacto</h5><ul><li><a id="f-wa" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#contacto">Correo</a></li><li><a href="#diag">Diagnóstico</a></li></ul></div>
   </footer>
-  <div class="legal">Los ejemplos de esta página son demostraciones ilustrativas, con datos de muestra; no representan a ningún negocio ni cliente real. · [MARCA] · [WEB]</div>
+  <div class="legal">Los ejemplos de esta página son demostraciones ilustrativas, con datos de muestra; no representan a ningún negocio ni cliente real. · Cúspide · cuspide.co</div>
 </div>
 
 <script>
 (function(){
-  var WA='000000000'; // ← reemplace por su número de WhatsApp (código de país, sin +), p. ej. 56912345678
-  var MAIL='hola@sudominio.com'; // ← reemplace por su correo
+  var WA='34644765927'; // WhatsApp (código país 34 + 644765927)
+  var MAIL='hola@cuspide.co';
   var $=function(s,r){return (r||document).querySelector(s)};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function now(){var d=new Date();return (d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0')}
@@ -378,6 +480,11 @@
   function phone(bizName,sub){var pf=el('div','pf');var scr=el('div','pf-scr');scr.innerHTML='<div class="pf-top"><div class="av">'+bizName[0]+'</div><div><b>'+bizName+'</b><small>'+(sub||'en línea')+'</small></div></div>';pf.appendChild(scr);return {pf:pf,scr:scr};}
   function msg(body,text,who,card){var x=el('div','cb '+who+(card?' card':''));if(card){x.innerHTML=text}else if(who==='sys'){x.textContent=text}else{x.textContent=text;x.appendChild(el('span','tm',now()))}body.appendChild(x);body.scrollTop=body.scrollHeight;return x;}
   function typing(body,cb,d){var t=el('div','typing');t.innerHTML='<i></i><i></i><i></i>';body.appendChild(t);body.scrollTop=body.scrollHeight;setTimeout(function(){t.remove();cb()},d||650);}
+  function qrSVG(){var n=13,c=7,W=n*c,seed=99;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    var rc='';for(var y=0;y<n;y++)for(var x=0;x<n;x++){if((x<4&&y<4)||(x>n-5&&y<4)||(x<4&&y>n-5))continue;if(r()>0.52)rc+='<rect x="'+(x*c)+'" y="'+(y*c)+'" width="'+c+'" height="'+c+'"/>'}
+    function fnd(gx,gy){var px=gx*c,py=gy*c;return '<rect x="'+px+'" y="'+py+'" width="'+(c*3)+'" height="'+(c*3)+'"/><rect x="'+(px+c)+'" y="'+(py+c)+'" width="'+c+'" height="'+c+'" fill="#fff"/>'}
+    rc+=fnd(0,0)+fnd(n-3,0)+fnd(0,n-3);
+    return '<svg viewBox="0 0 '+W+' '+W+'" width="78" height="78" fill="#141412" aria-hidden="true" style="display:block">'+rc+'</svg>';}
 
   // ===== DEMOS =====
   function dRecep(b){
@@ -473,17 +580,62 @@
     btn.onclick=function(){var n=($('#pa-n',b).value||'María López');out.innerHTML='<div class="note-ok"><b>✓ Todo listo, '+n.split(' ')[0]+'.</b> Cuando llegue, pasa directo: su ficha ya está completa'+(got?' y su documento, cargado':'')+'.<br><span style="color:var(--muted)">Sin filas ni llenar papeles en recepción.</span></div><div class="ej" style="margin-top:8px">El negocio recibe la ficha lista antes de que el cliente llegue.</div>';btn.disabled=true;};
   }
 
+  function dFideliza(b){
+    var target=6, visits=2, reward='Corte gratis', biz='Barbería El Rey';
+    var wrap=el('div','loywrap');b.appendChild(wrap);
+    var scan=el('div');scan.style.cssText='display:flex;gap:14px;align-items:center';scan.innerHTML='<div class="qrbox">'+qrSVG()+'</div><div style="font-size:.9rem;color:var(--muted)">El cliente <b style="color:var(--ink)">escanea el QR</b> en el local y guarda su tarjeta en el móvil. Sin descargar nada.</div>';wrap.appendChild(scan);
+    var card=el('div','loycard');wrap.appendChild(card);
+    var note=el('div');wrap.appendChild(note);
+    function render(pop){
+      var done=visits>=target;card.className='loycard'+(done?' done':'');
+      var s='<span class="wal">Apple / Google Wallet</span><div class="bz">'+biz+'</div><div class="tier">Tarjeta de fidelización · sin apps</div><div class="stamps">';
+      for(var k=0;k<target;k++){s+='<div class="stamp'+(k<visits?' on':'')+(pop&&k===visits-1?' pop':'')+'">'+(k<visits?'★':'')+'</div>';}
+      s+='</div><div class="rw">'+(done?'🎁 ¡'+reward+' desbloqueado!':(visits+' de '+target+' visitas · le faltan '+(target-visits)+' para su '+reward.toLowerCase()))+'</div>';
+      card.innerHTML=s;
+    }
+    render(false);
+    var row=el('div');row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;align-items:center';wrap.appendChild(row);
+    var save=el('button','btn','📲 Añadir a mi Wallet');var vbtn=el('button','btn sm','Registrar visita');row.appendChild(save);row.appendChild(vbtn);
+    save.onclick=function(){save.textContent='✓ Guardada en Wallet';save.disabled=true;note.innerHTML='<div class="note-ok">Guardada en el móvil del cliente <b>sin instalar ninguna app</b>. Las promociones le llegan como notificación, igual que una tarjeta de embarque.</div>';};
+    vbtn.onclick=function(){
+      if(visits<target){visits++;render(true);setTimeout(function(){render(false)},300);}
+      if(visits>=target){note.innerHTML='<div class="note-ok"><b>¡Premio desbloqueado!</b> El cliente recibe su '+reward.toLowerCase()+' y la tarjeta arranca un ciclo nuevo. Ese es el gancho para que vuelva una y otra vez.<br><button class="btn sm" id="loy-reset" style="margin-top:10px">Empezar otro ciclo</button></div>';var r=$('#loy-reset',b);if(r)r.onclick=function(){visits=0;render(false);note.innerHTML='';save.disabled=false;save.textContent='📲 Añadir a mi Wallet';};}
+    };
+    var panel=el('div');panel.innerHTML='<span class="lbl">El negocio lo ve todo en un panel</span><div class="dash"><div class="tile"><div class="k">Clientes con tarjeta</div><div class="n counter">214</div><div class="d">+37 este mes</div></div><div class="tile"><div class="k">Visitas registradas</div><div class="n">1.080</div><div class="d">media 5,0 por cliente</div></div><div class="tile"><div class="k">Premios canjeados</div><div class="n counter">63</div><div class="d">= clientes que volvieron</div></div><div class="tile"><div class="k">Recurrencia</div><div class="n">+28%</div><div class="d">frente a no tener tarjeta</div></div></div>';wrap.appendChild(panel);
+    var promo=el('button','btn','Enviar promo a quien no vuelve hace 30 días');wrap.appendChild(promo);var pout=el('div');wrap.appendChild(pout);
+    promo.onclick=function(){pout.innerHTML='<div class="note-ok"><b>Notificación enviada a 48 clientes dormidos:</b><br>«Le echamos de menos 💈 Vuelva esta semana y le sumamos 2 visitas a su tarjeta.»</div>';promo.disabled=true;
+      setTimeout(function(){pout.innerHTML+='<div style="margin-top:12px;display:flex;gap:14px;align-items:baseline"><span class="big-n counter">19</span><span style="font-size:.84rem;color:var(--muted)">reservaron de nuevo,<br>sin que usted hiciera nada</span></div>';},1400);};
+    var ej=el('div','ej');ej.textContent='Datos de muestra.';wrap.appendChild(ej);
+  }
+
+  function dPrecios(b){
+    var p=phone('Su negocio','precios e info al instante');b.appendChild(p.pf);
+    var body=el('div','pf-body');p.scr.appendChild(body);var qr=el('div','qr');p.scr.appendChild(qr);
+    var foot=el('div','pf-foot');var inp=el('input');inp.placeholder='Pregunte un precio…';var snd=el('button','snd','➤');foot.appendChild(inp);foot.appendChild(snd);p.scr.appendChild(foot);
+    function biz(t,cb){typing(body,function(){msg(body,t,'biz');cb&&cb()})}
+    function opt(a){qr.innerHTML='';a.forEach(function(it){var x=el('button',null,it.t);x.onclick=it.go;qr.appendChild(x)})}
+    function start(){body.innerHTML='';msg(body,'¡Hola! Le doy precios e información al instante, a cualquier hora y siempre la misma. ¿Qué necesita?','biz');opt([{t:'¿Cuánto cuesta?',go:q1},{t:'¿Qué incluye?',go:q2},{t:'¿Atienden hoy?',go:q3}])}
+    function q1(){msg(body,'¿Cuánto cuesta?','you');opt([]);biz('Depende de su caso, pero para que se haga una idea:',function(){msg(body,'<b>Plan estándar · $180.000–$240.000</b><span class="k">Visita + informe + seguimiento</span>','biz',true);biz('¿Le agendo una visita sin costo para ajustar el precio a lo suyo?',function(){opt([{t:'Sí, agendar',go:q3},{t:'¿Qué incluye?',go:q2}])})})}
+    function q2(){msg(body,'¿Qué incluye?','you');opt([]);biz('La primera visita, el informe con el detalle y el seguimiento hasta cerrar. Sin sorpresas: el precio que le digo es el que paga.',function(){opt([{t:'¿Cuánto cuesta?',go:q1},{t:'Agendar',go:q3}])})}
+    function q3(){msg(body,'¿Atienden hoy?','you');opt([]);biz('Sí, hoy tengo horas libres. ¿Le reservo una? Se la confirmo al instante, aunque sean las 11 de la noche.',function(){msg(body,'<b>✓ La misma info, siempre</b><span class="k">24/7 · sin esperar a horario de oficina</span>','biz',true);opt([{t:'Empezar de nuevo',go:start}])})}
+    function handle(q){var l=q.toLowerCase();if(/cuant|precio|vale|cuesta|\$/.test(l))return q1();if(/inclu|detalle|trae/.test(l))return q2();if(/hoy|hora|dispon|agend|cita/.test(l))return q3();msg(body,q,'you');biz('Con gusto. ¿Quiere que le pase precios o que le agende una visita?',function(){opt([{t:'Precios',go:q1},{t:'Agendar',go:q3}])})}
+    snd.onclick=function(){if(inp.value.trim()){handle(inp.value.trim());inp.value=''}};inp.onkeydown=function(e){if(e.key==='Enter'&&inp.value.trim()){handle(inp.value.trim());inp.value=''}};start();
+  }
+
   var SOL=[
-    {id:'recepcionista',cat:'Chat',n:'Recepcionista por WhatsApp 24/7',p:'Un cliente escribe a las once de la noche, nadie contesta, y en la mañana ya reservó en otro lado.',steps:['El cliente escribe por WhatsApp o la web, a cualquier hora','Recibe respuesta útil y agenda ahí mismo','Lo urgente pasa a una persona de su equipo'],built:'Conectado a su WhatsApp y su web, con la información real de su negocio.',label:'Asistente de atención',fn:dRecep},
-    {id:'llamadas',cat:'Rescate',n:'Rescate de llamadas perdidas',p:'El 62% de las llamadas a negocios no se contesta, y 85 de cada 100 que no logran hablar no vuelven a llamar.',steps:['Detecta la llamada que no se alcanzó a contestar','Manda un WhatsApp al instante al que llamó','Lo atiende y lo agenda antes de que se vaya con otro'],built:'Se conecta a su línea; el mensaje sale en segundos, de día o de noche.',label:'Llamada perdida → WhatsApp',fn:dLlamada},
     {id:'agenda',cat:'Agenda',n:'Agenda y recordatorios',p:'Conseguir cita cuesta, y hasta 1 de cada 4 no se presenta. Cada hueco vacío es un ingreso perdido.',steps:['El cliente agenda sin llamar','Recibe confirmación y recordatorio automáticos','Si cancela, el hueco se ofrece solo a la lista de espera'],built:'Se integra con su agenda, con confirmación, recordatorios y lista de espera.',label:'Agenda inteligente',fn:dAgenda},
-    {id:'cotizacion',cat:'Ventas',n:'Cotización y seguimiento',p:'Mandar la cotización es lo fácil. Lo que se pierde es el seguimiento: el cliente se enfría y nadie vuelve a escribirle.',steps:['El cliente recibe su cotización al instante','El sistema hace el seguimiento solo, con mensajes a su tiempo','Usted solo entra cuando el cliente dice que sí'],built:'Reglas de precio a su medida y una secuencia de seguimiento automática.',label:'Cotizador + seguimiento',fn:dCotiza},
-    {id:'reactivacion',cat:'Retención',n:'Reactivación de clientes',p:'Clientes que fueron una vez y no volvieron. Recuperarlos cuesta mucho menos que conseguir uno nuevo.',steps:['Detecta quién lleva tiempo sin volver','Le manda un mensaje con un motivo para regresar','Vuelve a agendar sin fricción'],built:'Campañas automáticas a clientes dormidos, por grupos, sin trabajo manual.',label:'Campaña de reactivación',fn:dReactiva},
+    {id:'recepcionista',cat:'Chat',n:'Recepcionista por WhatsApp 24/7',p:'Un cliente escribe a las once de la noche, nadie contesta, y en la mañana ya reservó en otro lado.',steps:['El cliente escribe por WhatsApp o la web, a cualquier hora','Recibe respuesta útil y agenda ahí mismo','Lo urgente pasa a una persona de su equipo'],built:'Conectado a su WhatsApp y su web, con la información real de su negocio.',label:'Asistente de atención',fn:dRecep},
+    {id:'precios',cat:'Ventas',n:'Precios e información siempre claros',p:'Su cliente pregunta «¿cuánto cuesta?» y, si no hay una respuesta clara al momento, se va con quien sí se la da. 7 de cada 10 webs del sector ni siquiera muestran precios.',steps:['El cliente pregunta precio o información por WhatsApp o la web','Recibe al instante una respuesta clara y siempre igual, a cualquier hora','Si le encaja, agenda o deja sus datos ahí mismo'],built:'Responde precios e información con los datos reales de su negocio, iguales para todos y 24/7.',label:'Precios al instante',fn:dPrecios},
     {id:'reputacion',cat:'Reputación',n:'Más reseñas, menos malas',p:'Las buenas opiniones no se piden solas, y las malas llegan a Google antes de que usted se entere.',steps:['Al terminar, el cliente califica su experiencia','Si quedó contento, deja su reseña pública','Si no, la queja llega a usted en privado, a tiempo de resolver'],built:'Pide reseñas solo tras cada servicio y le avisa de los descontentos.',label:'Reputación',fn:dReputa},
-    {id:'cobranza',cat:'Cobros',n:'Cobranza automática',p:'Perseguir pagos y hacer facturas a mano quita horas y deja dinero sin cobrar sobre la mesa.',steps:['Emite la factura y envía recordatorios con enlace de pago','El cliente paga desde el enlace','El cobro entra sin que usted persiga a nadie'],built:'Recordatorios, enlaces de pago y facturas, en automático.',label:'Cobranza',fn:dCobros},
-    {id:'panel',cat:'Datos',n:'Panel del dueño',p:'No saber cómo va el negocio sin preguntar a cada uno. Querer ver, de un vistazo, qué pasó hoy.',steps:['Cada solución alimenta un panel simple','Cada mañana recibe un resumen de su negocio','Ve citas, mensajes, cotizaciones y cobros al instante'],built:'Un resumen diario claro, con todo lo que el equipo hizo sin tocarlo a mano.',label:'Resumen diario',fn:dPanel},
+    {id:'cotizacion',cat:'Ventas',n:'Cotización y seguimiento',p:'Mandar la cotización es lo fácil. Lo que se pierde es el seguimiento: el cliente se enfría y nadie vuelve a escribirle.',steps:['El cliente recibe su cotización al instante','El sistema hace el seguimiento solo, con mensajes a su tiempo','Usted solo entra cuando el cliente dice que sí'],built:'Reglas de precio a su medida y una secuencia de seguimiento automática.',label:'Cotizador + seguimiento',fn:dCotiza},
+    {id:'llamadas',cat:'Rescate',n:'Rescate de llamadas perdidas',p:'El 62% de las llamadas a negocios no se contesta, y 85 de cada 100 que no logran hablar no vuelven a llamar.',steps:['Detecta la llamada que no se alcanzó a contestar','Manda un WhatsApp al instante al que llamó','Lo atiende y lo agenda antes de que se vaya con otro'],built:'Se conecta a su línea; el mensaje sale en segundos, de día o de noche.',label:'Llamada perdida → WhatsApp',fn:dLlamada},
     {id:'pedidos',cat:'Pago',n:'Pedidos y pagos por WhatsApp',p:'El cliente quiere comprar o reservar por WhatsApp y pagar ahí mismo, pero hoy todo es manual y se pierden ventas.',steps:['El cliente arma su pedido o reserva por WhatsApp','Recibe un enlace de pago seguro','Paga y queda confirmado, sin manejar efectivo'],built:'Catálogo, pedidos y cobro por WhatsApp, conectado a su medio de pago.',label:'Pedidos + pago',fn:dPedidos},
-    {id:'preadmision',cat:'Formulario',n:'Pre-admisión digital',p:'Sus clientes esperan y llenan papeles al llegar. Se podría tener todo listo antes de que entren por la puerta.',steps:['El cliente completa sus datos y documentos antes de llegar','Su equipo recibe la ficha lista','El cliente pasa directo, sin filas'],built:'Un formulario simple antes de la cita; su ficha llega completa a su sistema.',label:'Pre-admisión',fn:dPreadmision}
+    {id:'preadmision',cat:'Formulario',n:'Pre-admisión digital',p:'Sus clientes esperan y llenan papeles al llegar. Se podría tener todo listo antes de que entren por la puerta.',steps:['El cliente completa sus datos y documentos antes de llegar','Su equipo recibe la ficha lista','El cliente pasa directo, sin filas'],built:'Un formulario simple antes de la cita; su ficha llega completa a su sistema.',label:'Pre-admisión',fn:dPreadmision},
+    {id:'panel',cat:'Datos',n:'Panel del dueño',p:'No saber cómo va el negocio sin preguntar a cada uno. Querer ver, de un vistazo, qué pasó hoy.',steps:['Cada solución alimenta un panel simple','Cada mañana recibe un resumen de su negocio','Ve citas, mensajes, cotizaciones y cobros al instante'],built:'Un resumen diario claro, con todo lo que el equipo hizo sin tocarlo a mano.',label:'Resumen diario',fn:dPanel},
+    {id:'cobranza',cat:'Cobros',n:'Cobranza automática',p:'Perseguir pagos y hacer facturas a mano quita horas y deja dinero sin cobrar sobre la mesa.',steps:['Emite la factura y envía recordatorios con enlace de pago','El cliente paga desde el enlace','El cobro entra sin que usted persiga a nadie'],built:'Recordatorios, enlaces de pago y facturas, en automático.',label:'Cobranza',fn:dCobros},
+    {id:'reactivacion',cat:'Retención',n:'Reactivación de clientes',p:'Clientes que fueron una vez y no volvieron. Recuperarlos cuesta mucho menos que conseguir uno nuevo.',steps:['Detecta quién lleva tiempo sin volver','Le manda un mensaje con un motivo para regresar','Vuelve a agendar sin fricción'],built:'Campañas automáticas a clientes dormidos, por grupos, sin trabajo manual.',label:'Campaña de reactivación',fn:dReactiva},
+    {id:'fidelizacion',cat:'Fidelización',n:'Tarjeta de fidelización digital',p:'Sus mejores clientes son los que vuelven, pero sin un programa de puntos la mayoría no tiene un motivo para repetir con usted y no con el de al lado.',steps:['El cliente escanea un QR y guarda su tarjeta en Apple o Google Wallet, sin instalar ninguna app','Suma visitas o puntos en cada compra y desbloquea premios','Usted lo ve todo en un panel y envía promociones a quien haga falta'],built:'Tarjetas en Wallet, sistema de puntos o visitas y un panel para enviar promos; el cliente no baja ninguna app.',label:'Fidelización en Wallet',fn:dFideliza}
+  
   ];
 
   // render catálogo
@@ -495,18 +647,47 @@
   var fsol=$('#f-sol');SOL.slice(0,6).forEach(function(s){var li=el('li');var a=el('a',null,s.n);a.href='#s-'+s.id;li.appendChild(a);fsol.appendChild(li)});
 
   // ===== diagnóstico =====
-  var PROB=[{t:'No alcanzo a responder a tiempo',sol:'recepcionista'},{t:'Pierdo llamadas',sol:'llamadas'},{t:'Se me pierden o se olvidan citas',sol:'agenda'},{t:'Cotizo pero no hago seguimiento',sol:'cotizacion'},{t:'Tengo clientes que no vuelven',sol:'reactivacion'},{t:'Me cuesta cobrar',sol:'cobranza'},{t:'Quiero vender y cobrar por WhatsApp',sol:'pedidos'},{t:'Mis clientes esperan mucho al llegar',sol:'preadmision'},{t:'Quiero más y mejores reseñas',sol:'reputacion'},{t:'No sé cómo va mi negocio',sol:'panel'}];
+  // ——— Diagnóstico real: tipo de negocio + qué le pasa → plan a medida ———
+  var RUB=['Inmobiliaria','Clínica / centro médico','Automotora','Salón de eventos','Instituto / academia','Veterinaria','Medicina estética','Hotel','Despacho / consultora','Otro'];
+  var DX=[
+    {t:'No alcanzo a responder a todos a tiempo',lose:'Cada mensaje sin contestar pronto es un cliente que se va con quien sí le responde; la mayoría no espera ni vuelve a insistir.',sol:'recepcionista'},
+    {t:'Se me pierden u olvidan citas, o quedan huecos vacíos',lose:'Hasta 1 de cada 4 citas no se presenta, y cada hueco vacío es un ingreso que ya no vuelve.',sol:'agenda'},
+    {t:'Me piden precio o información y no respondo claro o a tiempo',lose:'7 de cada 10 webs del sector no muestran precios; quien no los ve claros se va con el de al lado.',sol:'precios'},
+    {t:'En mi web no se puede reservar online',lose:'El 75% de las webs del sector no deja reservar, y su cliente quiere hacerlo solo, también de noche.',sol:'agenda'},
+    {t:'Atiendo interesados o cotizo, pero no hago seguimiento',lose:'La venta no se pierde al cotizar, se pierde al no volver a escribir: el interesado se enfría y nadie lo retoma.',sol:'cotizacion'},
+    {t:'Se me escapan llamadas',lose:'El 62% de las llamadas a negocios no se contesta, y 85 de cada 100 que no logran hablar no vuelven a llamar.',sol:'llamadas'},
+    {t:'Tengo pocas reseñas o no las gestiono',lose:'Las buenas opiniones no se piden solas, y las malas llegan a Google antes de que usted se entere.',sol:'reputacion'},
+    {t:'Persigo pagos y hago facturas a mano',lose:'Perseguir cobros quita horas cada semana y deja dinero sin cobrar sobre la mesa.',sol:'cobranza'},
+    {t:'Clientes que vinieron una vez y no vuelven',lose:'Recuperar a quien ya le conoce cuesta mucho menos que conseguir uno nuevo, pero nadie les vuelve a escribir.',sol:'reactivacion'}
+  ];
   function solById(id){for(var i=0;i<SOL.length;i++)if(SOL[i].id===id)return SOL[i];return SOL[0]}
-  function matchText(txt){txt=txt.toLowerCase();var map=[[/llamad/,'llamadas'],[/cita|turno|agend|hora/,'agenda'],[/cotiz|presupuesto|seguimiento/,'cotizacion'],[/vuelv|recuper|perd[ií]|dormid/,'reactivacion'],[/cobr|pago|factur|deud/,'cobranza'],[/vend|pedido|pagar|wasap/,'pedidos'],[/esper|fila|recepci|papel/,'preadmision'],[/rese|opini|calific|google/,'reputacion'],[/dato|reporte|panel|c[oó]mo va|n[uú]meros/,'panel'],[/respond|atend|mensaje|contest/,'recepcionista']];for(var i=0;i<map.length;i++)if(map[i][0].test(txt))return map[i][1];return 'recepcionista';}
+  function esc(s){return String(s).replace(/[<>&]/g,function(c){return c==='<'?'&lt;':c==='>'?'&gt;':'&amp;'})}
   var diagStep=$('#diag-step');
-  function diagStart(){diagStep.innerHTML='';var chips=el('div','pchips');PROB.forEach(function(p){var x=el('button',null,p.t);x.onclick=function(){reco(p.sol)};chips.appendChild(x)});diagStep.appendChild(chips);
-    var ow=el('div','orwrite');var ta=el('textarea');ta.placeholder='…o cuéntenoslo con sus palabras';var go=el('button','btn','Ver qué encaja');ow.appendChild(ta);ow.appendChild(go);diagStep.appendChild(ow);go.onclick=function(){reco(matchText(ta.value||''))};}
-  function reco(id){var s=solById(id);diagStep.innerHTML='';var wrap=el('div','reco ro');diagStep.appendChild(wrap);
-    wrap.innerHTML='<div class="match"><div class="t">Lo que le encaja</div><h3>'+s.n+'</h3><p>'+s.built+'</p><div class="acts"><button class="btn" id="rc-ver">Ver cómo funciona →</button></div><div class="form-row"><input id="rc-n" placeholder="Su nombre"><input id="rc-c" placeholder="WhatsApp o correo"><button class="btn wa" id="rc-send">Quiero verlo en mi negocio</button></div><div id="rc-out"></div></div><button class="link" id="rc-again">← Elegir otro problema</button>';
-    setTimeout(function(){wrap.classList.add('in')},30);
-    $('#rc-ver',wrap).onclick=function(){location.hash='s-'+id};$('#rc-again',wrap).onclick=diagStart;
-    $('#rc-send',wrap).onclick=function(){var n=$('#rc-n',wrap).value.trim(),c=$('#rc-c',wrap).value.trim();if(!n||!c){$('#rc-out',wrap).innerHTML='<div class="note-ok">Déjenos su nombre y un WhatsApp o correo y le escribimos.</div>';return;}
-      var txt='Hola, soy '+n+'. Me interesa la solución «'+s.n+'» para mi negocio. Mi contacto: '+c;$('#rc-out',wrap).innerHTML='<div class="note-ok"><b>¡Gracias, '+n.split(' ')[0]+'!</b> Le preparamos un ejemplo con su caso y le escribimos pronto.<br><a class="btn wa sm" style="margin-top:10px" href="'+waLink(txt)+'" target="_blank" rel="noopener">Escribirnos ahora por WhatsApp</a></div>';};
+  var dxState={rub:'',sel:{}};
+  function diagStart(){
+    dxState={rub:'',sel:{}};diagStep.innerHTML='';
+    var f=el('div','dxform');
+    f.appendChild(el('div','dxq','1 · ¿Qué tipo de negocio tiene?'));
+    var o1=el('div','dxopts');RUB.forEach(function(r){var b=el('button',null,r);b.setAttribute('aria-pressed','false');b.onclick=function(){dxState.rub=r;Array.prototype.forEach.call(o1.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')};o1.appendChild(b)});f.appendChild(o1);
+    f.appendChild(el('div','dxq','2 · ¿Qué le está pasando hoy? Marque los que le suenen.'));
+    var o2=el('div','dxopts');DX.forEach(function(d,i){var b=el('button',null,d.t);b.setAttribute('aria-pressed','false');b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',on?'false':'true');if(on){delete dxState.sel[i]}else{dxState.sel[i]=true}};o2.appendChild(b)});f.appendChild(o2);
+    var go=el('button','btn big','Ver mi diagnóstico →');go.style.marginTop='24px';f.appendChild(go);
+    var warn=el('div');warn.style.cssText='font-size:.85rem;color:var(--muted);margin-top:10px';f.appendChild(warn);
+    go.onclick=function(){var keys=Object.keys(dxState.sel).map(Number);if(!keys.length){warn.textContent='Marque al menos una cosa de las que le pasan y le armamos el diagnóstico al momento.';return}renderPlan(keys)};
+    diagStep.appendChild(f);
+  }
+  function renderPlan(idxs){
+    diagStep.innerHTML='';var wrap=el('div','reco ro');diagStep.appendChild(wrap);
+    var rub=dxState.rub||'su negocio';
+    var h='<div class="dxq" style="margin-top:0">Diagnóstico de '+esc(rub)+' · '+idxs.length+' punto'+(idxs.length>1?'s':'')+' a mejorar</div><div class="dxplan">';
+    idxs.forEach(function(i,n){var d=DX[i],s=solById(d.sol);h+='<div class="dxcard"><div class="pr">'+(n===0?'Por aquí empezaríamos':'También mejoramos')+'</div><h4>'+esc(d.t)+'</h4><div class="lose">'+d.lose+'</div><div class="fix">✓ Lo arreglamos con <b>'+esc(s.n)+'</b> <button class="go" data-sol="'+d.sol+'">ver la demo →</button></div></div>'});
+    h+='</div>';
+    var list=idxs.map(function(i){return DX[i].t.toLowerCase()}).join('; ');
+    var waTxt='Hola'+(dxState.rub?', tengo una '+dxState.rub.toLowerCase():'')+'. Hice el diagnóstico en su web y me salieron estos puntos: '+list+'. Me gustaría ver cómo lo arreglarían en mi negocio.';
+    h+='<div class="dxsum"><b>Su plan, en una frase:</b> montamos lo de arriba a la medida de '+esc(rub).toLowerCase()+', conectado a lo que ya usa, y usted solo ve los resultados. Le preparamos un ejemplo real con su negocio, sin compromiso.<div class="acts" style="margin-top:14px"><a class="btn wa" href="'+waLink(waTxt)+'" target="_blank" rel="noopener">Quiero este plan en mi negocio →</a><button class="link" id="dx-again">← Empezar de nuevo</button></div></div>';
+    wrap.innerHTML=h;setTimeout(function(){wrap.classList.add('in')},30);
+    Array.prototype.forEach.call(wrap.querySelectorAll('.go'),function(btn){btn.onclick=function(){location.hash='s-'+btn.getAttribute('data-sol')}});
+    $('#dx-again',wrap).onclick=diagStart;
   }
   diagStart();
 
@@ -515,12 +696,27 @@
   var fwa=$('#f-wa');if(fwa)fwa.href=waLink('Hola, me interesa saber más de sus soluciones.');
   var cm=$('#c-mail');if(cm){cm.href='mailto:'+MAIL;var ss=cm.querySelector('.s');if(ss)ss.textContent=MAIL;}
   var mcta=$('#mcta');if(mcta)mcta.href=waLink('Hola, me interesan sus soluciones para mi negocio.');
+  var hwa=$('#h-wa');if(hwa)hwa.href=waLink('Hola, vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
+  var midwa=$('#mid-wa');if(midwa)midwa.href=waLink('Hola, vi sus soluciones y me gustaría que me muestren cómo se verían en mi negocio.');
+
+  // personalización desde el enlace del correo: ...?n=Nombre+del+negocio
+  try{
+    var qp=new URLSearchParams(location.search), qn=qp.get('n');
+    if(qn){qn=qn.replace(/[<>]/g,'').trim().slice(0,70);
+      var lab=document.querySelector('.hero .lab');if(lab)lab.textContent='Preparado para '+qn;
+      document.title=qn+' · '+document.title;
+      if(cwa)cwa.href=waLink('Hola, soy de '+qn+'. Vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
+      if(mcta)mcta.href=waLink('Hola, soy de '+qn+'. Me interesan sus soluciones.');
+      if(hwa)hwa.href=waLink('Hola, soy de '+qn+'. Vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
+      if(midwa)midwa.href=waLink('Hola, soy de '+qn+'. Vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
+    }
+  }catch(e){}
 
   // router
   var catalog=$('#catalog'),view=$('#view');
   function openSol(s,i){$('#v-ix').textContent=String(i+1).padStart(2,'0');$('#v-wm').textContent=String(i+1).padStart(2,'0');$('#v-name').textContent=s.n;$('#v-prob').textContent=s.p;$('#dp-label').textContent=s.label;
     var ol=$('#v-steps');ol.innerHTML='';s.steps.forEach(function(x){ol.appendChild(el('li',null,x))});$('#v-built').textContent=s.built;$('#demo-body').innerHTML='';s.fn($('#demo-body'));
-    $('#v-cta').onclick=function(){location.hash='';setTimeout(function(){$('#diag').scrollIntoView({behavior:'smooth'})},60)};
+    $('#v-cta').onclick=function(){window.open(waLink('Hola, vi la solución «'+s.n+'» en su web y me gustaría verla funcionando en mi negocio.'),'_blank','noopener')};
     catalog.classList.add('off');view.classList.add('on');window.scrollTo(0,0)}
   function route(){var h=(location.hash||'').replace('#','');if(h.indexOf('s-')===0){var id=h.slice(2);for(var i=0;i<SOL.length;i++)if(SOL[i].id===id)return openSol(SOL[i],i)}catalog.classList.remove('off');view.classList.remove('on')}
   $('#back').addEventListener('click',function(){location.hash=''});window.addEventListener('hashchange',route);
@@ -542,7 +738,8 @@
       {t:'Atención 24/7',s:'responde y agenda solo',html:'<div class="b you">¿Tienen hora para hoy?</div><div class="b biz">¡Sí! A las 17:00 ¿le agendo?</div><div class="b you">Dale, gracias</div><div class="b biz">✓ Agendado. Le recuerdo el día antes 🙌</div>'},
       {t:'Cobros',s:'cobra sin perseguir',html:'<div class="scene-card"><div class="sc-row"><span>Factura #1042</span><span class="sc-pill ok">Pagado</span></div><div class="sc-row"><span class="sc-mut">Cliente</span><span>J. Pérez</span></div><div class="sc-big">$12.000 cobrados</div><div class="sc-mut">enlace de pago enviado solo</div></div>'},
       {t:'Reseñas',s:'más opiniones, mejor nota',html:'<div class="scene-card"><div class="sc-stars">★★★★★</div><div>«Me atendieron al toque, súper claros.»</div><div class="sc-row" style="margin-top:8px"><span class="sc-mut">Calificación</span><span>4.2 → <b style="color:#ff5b4d">4.6</b></span></div></div>'},
-      {t:'Reactivación',s:'recupera clientes dormidos',html:'<div class="scene-card"><div class="sc-mut">Campaña a clientes sin volver</div><div class="sc-big">142 mensajes · 12 volvieron</div><div class="sc-row"><span class="sc-mut">Ingreso recuperado</span><span style="color:#ff5b4d;font-weight:700">$540</span></div></div>'}
+      {t:'Reactivación',s:'recupera clientes dormidos',html:'<div class="scene-card"><div class="sc-mut">Campaña a clientes sin volver</div><div class="sc-big">142 mensajes · 12 volvieron</div><div class="sc-row"><span class="sc-mut">Ingreso recuperado</span><span style="color:#ff5b4d;font-weight:700">$540</span></div></div>'},
+      {t:'Precios al instante',s:'la misma info, a cualquier hora',html:'<div class="b you">¿Cuánto cuesta y atienden mañana?</div><div class="b biz">Desde $180.000. Mañana tengo 10:30 o 17:00 ¿le agendo? 🙂</div><div class="b you">Las 10:30</div><div class="b biz">✓ Agendado. Le llega la confirmación ahora</div>'}
     ];
     var i=0;
     function dots(){if(!pdots)return;pdots.innerHTML='';scenes.forEach(function(_,k){pdots.appendChild(el('span','dot'+(k===i?' on':'')))})}
