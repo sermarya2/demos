@@ -49,6 +49,8 @@
   .hero .lab::before{content:"";width:26px;height:1px;background:var(--accent)}
   .hero h1{font-weight:800;font-size:clamp(2.3rem,5.4vw,4.4rem);line-height:.97;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
   .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .hero h1.personal{max-width:22ch}
+  .hero h1 .h1-name{display:block;color:var(--accent);font-weight:800;font-size:clamp(1.7rem,4vw,2.9rem);line-height:1.03;letter-spacing:-.025em;margin-bottom:.3em;overflow-wrap:anywhere;max-width:100%}
   .hero p{font-size:clamp(1.02rem,1.5vw,1.22rem);color:var(--muted);max-width:46ch;margin-top:24px;line-height:1.5}
   .hero .verbs{font-family:var(--mono);font-size:.76rem;color:var(--faint);margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.04em;max-width:100%}
   .hero .verbs span{display:flex;align-items:center;gap:12px}
@@ -703,7 +705,8 @@
   try{
     var qp=new URLSearchParams(location.search), qn=qp.get('n');
     if(qn){qn=qn.replace(/[<>]/g,'').trim().slice(0,70);
-      var lab=document.querySelector('.hero .lab');if(lab)lab.textContent='Preparado para '+qn;
+      var lab=document.querySelector('.hero .lab');if(lab)lab.textContent='Hecho a medida para';
+      var h1=document.querySelector('.hero h1');if(h1){h1.classList.add('personal');h1.innerHTML='<span class="h1-name">'+qn.replace(/&/g,'&amp;')+'</span>Está perdiendo clientes por todo lo que <em>no alcanza a hacer</em>.';}
       document.title=qn+' · '+document.title;
       if(cwa)cwa.href=waLink('Hola, soy de '+qn+'. Vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
       if(mcta)mcta.href=waLink('Hola, soy de '+qn+'. Me interesan sus soluciones.');
