@@ -183,7 +183,7 @@
   .pf-top{background:var(--wa);color:#fff;padding:13px 14px;display:flex;align-items:center;gap:10px}
   .pf-top .av{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:700}
   .pf-top b{font-size:.9rem;display:block;line-height:1.1}.pf-top small{font-size:.7rem;opacity:.85}
-  .pf-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:7px;background:var(--paper)}
+  .pf-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--paper);background-image:radial-gradient(var(--line) .5px,transparent .6px);background-size:18px 18px}
   .pf-foot{padding:9px;border-top:1px solid var(--line);display:flex;gap:7px}
   .pf-foot input{flex:1;min-width:0;border:1px solid var(--line-2);border-radius:999px;padding:8px 13px;font-family:inherit;font-size:.82rem;background:var(--panel);color:var(--ink)}
   .pf-foot .snd{border:none;background:var(--wa);color:#fff;width:36px;border-radius:50%;cursor:pointer}
@@ -191,6 +191,8 @@
   @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
   .cb.you{align-self:flex-end;background:#d6f3e4;color:#0b2e20;border-bottom-right-radius:4px}
   .cb.biz{align-self:flex-start;background:var(--panel);border:1px solid var(--line-2);border-bottom-left-radius:4px}
+  .cb.you::after{content:"";position:absolute;right:-5px;bottom:0;width:0;height:0;border:6px solid transparent;border-left-color:#d6f3e4;border-bottom:0}
+  .cb.biz::after{content:"";position:absolute;left:-5px;bottom:0;width:0;height:0;border:6px solid transparent;border-right-color:var(--panel);border-bottom:0}
   .cb .tm{display:block;text-align:right;font-family:var(--mono);font-size:.58rem;opacity:.55;margin-top:2px}
   .cb.you .tm::after{content:" ✓✓";color:#2b9fe0}
   .cb.sys{align-self:center;background:color-mix(in srgb,var(--accent) 10%,var(--paper));color:var(--muted);font-size:.72rem;border-radius:6px;text-align:center;max-width:94%;font-family:var(--mono)}
@@ -236,8 +238,8 @@
   .filebox{border:1px dashed var(--line-2);border-radius:6px;padding:14px;text-align:center;color:var(--muted);font-size:.84rem;cursor:pointer}.filebox:hover{border-color:var(--accent);color:var(--accent)}
   /* fidelización */
   .loywrap{display:flex;flex-direction:column;gap:16px}
-  .loycard{border-radius:18px;padding:20px;color:#fff;background:linear-gradient(135deg,#1f8f5f,#0c5c3c);box-shadow:0 18px 40px -18px rgba(0,0,0,.55);position:relative;overflow:hidden;transition:background .5s}
-  .loycard::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .loycard{border-radius:16px;padding:20px;color:#fff;background:linear-gradient(135deg,#17805a,#0d5338);box-shadow:0 10px 28px -16px rgba(0,0,0,.45);position:relative;overflow:hidden;transition:background .5s}
+  .loycard::after{content:none}
   .loycard .wal{position:absolute;top:15px;right:15px;font-family:var(--mono);font-size:.56rem;text-transform:uppercase;letter-spacing:.04em;background:rgba(255,255,255,.22);padding:4px 9px;border-radius:999px}
   .loycard .bz{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;position:relative}
   .loycard .tier{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;opacity:.85;margin-top:2px;position:relative}
@@ -512,11 +514,11 @@
     var p=phone('+56 9 •••• 1234','llamada entrante');b.appendChild(p.pf);
     var stage=el('div');stage.style.cssText='flex:1;display:flex;flex-direction:column';p.scr.appendChild(stage);
     var ctrl=el('div');ctrl.style.cssText='margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap';var btn=el('button','btn','▶ Simular llamada perdida');var stat=el('div');stat.style.cssText='font-size:.85rem;color:var(--muted)';ctrl.appendChild(btn);ctrl.appendChild(stat);b.appendChild(ctrl);
-    function reset(){stage.innerHTML='<div class="callscr"><div class="ring">📞</div><div class="who">+56 9 •••• 1234</div><div class="st">Listo para simular</div></div>';stat.textContent='';}reset();
+    function reset(){stage.innerHTML='<div class="callscr"><div class="ring"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></div><div class="who">+56 9 •••• 1234</div><div class="st">Listo para simular</div></div>';stat.textContent='';}reset();
     btn.onclick=function(){btn.disabled=true;stat.textContent='';var cs=stage.querySelector('.callscr');cs.querySelector('.st').textContent='Llamando…';
       setTimeout(function(){cs.classList.add('missed');cs.querySelector('.ring').textContent='✕';cs.querySelector('.st').textContent='Llamada perdida · 20:14';},1400);
       setTimeout(function(){stage.innerHTML='';var body=el('div','pf-body');stage.appendChild(body);msg(body,'El local estaba cerrado. Antes, aquí se perdía el cliente.','sys');
-        setTimeout(function(){msg(body,'Hola 👋 Vimos que nos llamó y no alcanzamos a contestar. ¿En qué le ayudamos?','biz');var s=msg(body,'','sys');s.textContent='Enviado automático · 18 s después';},500);
+        setTimeout(function(){msg(body,'Hola, vimos que nos llamó y no alcanzamos a contestar. ¿En qué le ayudamos?','biz');var s=msg(body,'','sys');s.textContent='Enviado automático · 18 s después';},500);
         setTimeout(function(){msg(body,'Hola, quería saber si tienen hora para mañana','you')},1700);
         setTimeout(function(){typing(body,function(){msg(body,'¡Claro! Tengo mañana 10:30 o 17:00. ¿Cuál le acomoda?','biz')})},2500);
         setTimeout(function(){msg(body,'10:30 perfecto','you')},4000);
@@ -548,7 +550,7 @@
   function dReputa(b){
     b.appendChild(el('span','lbl','Al terminar, el cliente califica'));var stars=el('div','stars');var rout=el('div');
     for(var i=1;i<=5;i++){(function(i){var s=el('button',null,'★');s.onclick=function(){Array.prototype.forEach.call(stars.children,function(c,ix){c.className=ix<i?'lit':''});
-      if(i>=4)rout.innerHTML='<div class="note-ok">«¡Gracias! ¿Nos deja su reseña en Google? Aquí el enlace directo 👉»<br><span style="color:var(--muted)">Las buenas opiniones se publican solas.</span></div>';
+      if(i>=4)rout.innerHTML='<div class="note-ok">«¡Gracias! ¿Nos deja su reseña en Google? Le dejo el enlace directo.»<br><span style="color:var(--muted)">Las buenas opiniones se publican solas.</span></div>';
       else rout.innerHTML='<div class="note-ok">«Lamentamos que no fuera como esperaba. ¿Nos cuenta qué pasó para resolverlo?»<br><span style="color:var(--muted)">La queja llega a usted en privado, no a Google.</span></div>';};stars.appendChild(s)})(i)}
     b.appendChild(stars);b.appendChild(rout);
     var dash=el('div');dash.style.marginTop='20px';dash.innerHTML='<span class="lbl">Su reputación, al día</span><div class="dash"><div class="tile"><div class="k">Calificación</div><div class="n">4.2 → <span class="counter">4.6</span></div><div class="d">últimos 60 días</div></div><div class="tile"><div class="k">Reseñas nuevas</div><div class="n counter">+38</div><div class="d">pedidas solas</div></div></div><div style="margin-top:12px"><div class="rev"><span class="s">★★★★★</span><span>«Me atendieron al toque, súper claros con los precios.»</span></div><div class="rev"><span class="s">★★★★★</span><span>«Agendé por WhatsApp en dos minutos.»</span></div></div><div class="ej" style="margin-top:8px">Datos de muestra.</div>';b.appendChild(dash);
@@ -557,12 +559,12 @@
     var data=[['#1042','J. Pérez','$180','pend','Pendiente'],['#1039','Comercial RL','$540','venc','Vencida'],['#1044','M. Soto','$95','pend','Pendiente']];
     var t=el('table','tbl');t.innerHTML='<tr><th>Factura</th><th>Cliente</th><th>Monto</th><th>Estado</th></tr>';data.forEach(function(r,i){var tr=el('tr');tr.innerHTML='<td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="pill '+r[3]+'" id="p'+i+'">'+r[4]+'</span></td>';t.appendChild(tr)});b.appendChild(t);
     var btn=el('button','btn','Activar cobranza automática');btn.style.marginTop='16px';b.appendChild(btn);var out=el('div');b.appendChild(out);
-    btn.onclick=function(){out.innerHTML='<div class="note-ok"><b>Recordatorios enviados:</b><br>«Hola, le recordamos su factura pendiente. Puede pagarla desde este enlace seguro 👉»</div>';
+    btn.onclick=function(){out.innerHTML='<div class="note-ok"><b>Recordatorios enviados:</b><br>«Hola, le recordamos su factura pendiente. Puede pagarla desde este enlace seguro.»</div>';
       setTimeout(function(){['p0','p2'].forEach(function(id){var e=$('#'+id,b);e.className='pill paid';e.textContent='Pagado'})},1200);
       setTimeout(function(){var e=$('#p1',b);e.className='pill paid';e.textContent='Pagado';out.innerHTML+='<div style="margin-top:14px;display:flex;gap:16px;align-items:baseline"><span class="big-n counter">$815</span><span style="font-size:.84rem;color:var(--muted)">cobrado esta semana,<br>sin perseguir a nadie</span></div>';},2400);btn.disabled=true;};
   }
   function dPanel(b){
-    b.innerHTML='<div style="font-family:var(--serif);font-style:italic;font-size:1.25rem;margin-bottom:4px">Buenos días 👋</div><div style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Esto pasó en su negocio sin que usted tuviera que estar encima:</div><div class="dash"><div class="tile"><div class="k">Citas hoy</div><div class="n">8</div><div class="d">2 agendadas de noche</div></div><div class="tile"><div class="k">Mensajes respondidos solos</div><div class="n counter">23</div><div class="d">0 quedaron sin contestar</div></div><div class="tile"><div class="k">Cotizaciones en seguimiento</div><div class="n">4</div><div class="d">1 lista para cerrar</div></div><div class="tile"><div class="k">Cobrado</div><div class="n counter">$1.240</div><div class="d">3 facturas al día</div></div></div><div class="note-ok" style="margin-top:16px"><b>Lo que su equipo no tuvo que hacer a mano hoy:</b> contestar 23 mensajes, mandar 8 recordatorios, perseguir 3 pagos y pedir 5 reseñas.</div><div class="ej" style="margin-top:8px">Datos de muestra.</div>';
+    b.innerHTML='<div style="font-family:var(--serif);font-style:italic;font-size:1.25rem;margin-bottom:4px">Buenos días</div><div style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Esto pasó en su negocio sin que usted tuviera que estar encima:</div><div class="dash"><div class="tile"><div class="k">Citas hoy</div><div class="n">8</div><div class="d">2 agendadas de noche</div></div><div class="tile"><div class="k">Mensajes respondidos solos</div><div class="n counter">23</div><div class="d">0 quedaron sin contestar</div></div><div class="tile"><div class="k">Cotizaciones en seguimiento</div><div class="n">4</div><div class="d">1 lista para cerrar</div></div><div class="tile"><div class="k">Cobrado</div><div class="n counter">$1.240</div><div class="d">3 facturas al día</div></div></div><div class="note-ok" style="margin-top:16px"><b>Lo que su equipo no tuvo que hacer a mano hoy:</b> contestar 23 mensajes, mandar 8 recordatorios, perseguir 3 pagos y pedir 5 reseñas.</div><div class="ej" style="margin-top:8px">Datos de muestra.</div>';
   }
   function dPedidos(b){
     b.appendChild(el('span','lbl','El cliente arma su pedido por WhatsApp'));var items=[['Menú del día',6500],['Promo familiar',18900],['Bebida',2500]];var cart={};
@@ -576,7 +578,7 @@
     draw();
   }
   function dPreadmision(b){
-    b.appendChild(el('span','lbl','El cliente completa sus datos antes de llegar'));var f=el('div');f.innerHTML='<div class="field"><span class="lbl">Nombre</span><input id="pa-n" placeholder="María López"></div><div class="field"><span class="lbl">Motivo de la visita</span><select id="pa-m"><option>Primera consulta</option><option>Control</option><option>Trámite / documentos</option></select></div><div class="field"><span class="lbl">Adjuntar documento</span><div class="filebox" id="pa-file">📎 Toque para adjuntar (ejemplo)</div></div>';b.appendChild(f);
+    b.appendChild(el('span','lbl','El cliente completa sus datos antes de llegar'));var f=el('div');f.innerHTML='<div class="field"><span class="lbl">Nombre</span><input id="pa-n" placeholder="María López"></div><div class="field"><span class="lbl">Motivo de la visita</span><select id="pa-m"><option>Primera consulta</option><option>Control</option><option>Trámite / documentos</option></select></div><div class="field"><span class="lbl">Adjuntar documento</span><div class="filebox" id="pa-file">Toque para adjuntar un documento (ejemplo)</div></div>';b.appendChild(f);
     var got=false;$('#pa-file',b).onclick=function(){got=true;this.textContent='✓ orden_medica.pdf adjuntada';this.style.color='var(--green)';};
     var btn=el('button','btn','Enviar antes de la cita');b.appendChild(btn);var out=el('div');b.appendChild(out);
     btn.onclick=function(){var n=($('#pa-n',b).value||'María López');out.innerHTML='<div class="note-ok"><b>✓ Todo listo, '+n.split(' ')[0]+'.</b> Cuando llegue, pasa directo: su ficha ya está completa'+(got?' y su documento, cargado':'')+'.<br><span style="color:var(--muted)">Sin filas ni llenar papeles en recepción.</span></div><div class="ej" style="margin-top:8px">El negocio recibe la ficha lista antes de que el cliente llegue.</div>';btn.disabled=true;};
@@ -592,20 +594,20 @@
       var done=visits>=target;card.className='loycard'+(done?' done':'');
       var s='<span class="wal">Apple / Google Wallet</span><div class="bz">'+biz+'</div><div class="tier">Tarjeta de fidelización · sin apps</div><div class="stamps">';
       for(var k=0;k<target;k++){s+='<div class="stamp'+(k<visits?' on':'')+(pop&&k===visits-1?' pop':'')+'">'+(k<visits?'★':'')+'</div>';}
-      s+='</div><div class="rw">'+(done?'🎁 ¡'+reward+' desbloqueado!':(visits+' de '+target+' visitas · le faltan '+(target-visits)+' para su '+reward.toLowerCase()))+'</div>';
+      s+='</div><div class="rw">'+(done?'¡'+reward+' desbloqueado!':(visits+' de '+target+' visitas · le faltan '+(target-visits)+' para su '+reward.toLowerCase()))+'</div>';
       card.innerHTML=s;
     }
     render(false);
     var row=el('div');row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;align-items:center';wrap.appendChild(row);
-    var save=el('button','btn','📲 Añadir a mi Wallet');var vbtn=el('button','btn sm','Registrar visita');row.appendChild(save);row.appendChild(vbtn);
+    var save=el('button','btn','Añadir a mi Wallet');var vbtn=el('button','btn sm','Registrar visita');row.appendChild(save);row.appendChild(vbtn);
     save.onclick=function(){save.textContent='✓ Guardada en Wallet';save.disabled=true;note.innerHTML='<div class="note-ok">Guardada en el móvil del cliente <b>sin instalar ninguna app</b>. Las promociones le llegan como notificación, igual que una tarjeta de embarque.</div>';};
     vbtn.onclick=function(){
       if(visits<target){visits++;render(true);setTimeout(function(){render(false)},300);}
-      if(visits>=target){note.innerHTML='<div class="note-ok"><b>¡Premio desbloqueado!</b> El cliente recibe su '+reward.toLowerCase()+' y la tarjeta arranca un ciclo nuevo. Ese es el gancho para que vuelva una y otra vez.<br><button class="btn sm" id="loy-reset" style="margin-top:10px">Empezar otro ciclo</button></div>';var r=$('#loy-reset',b);if(r)r.onclick=function(){visits=0;render(false);note.innerHTML='';save.disabled=false;save.textContent='📲 Añadir a mi Wallet';};}
+      if(visits>=target){note.innerHTML='<div class="note-ok"><b>¡Premio desbloqueado!</b> El cliente recibe su '+reward.toLowerCase()+' y la tarjeta arranca un ciclo nuevo. Ese es el gancho para que vuelva una y otra vez.<br><button class="btn sm" id="loy-reset" style="margin-top:10px">Empezar otro ciclo</button></div>';var r=$('#loy-reset',b);if(r)r.onclick=function(){visits=0;render(false);note.innerHTML='';save.disabled=false;save.textContent='Añadir a mi Wallet';};}
     };
     var panel=el('div');panel.innerHTML='<span class="lbl">El negocio lo ve todo en un panel</span><div class="dash"><div class="tile"><div class="k">Clientes con tarjeta</div><div class="n counter">214</div><div class="d">+37 este mes</div></div><div class="tile"><div class="k">Visitas registradas</div><div class="n">1.080</div><div class="d">media 5,0 por cliente</div></div><div class="tile"><div class="k">Premios canjeados</div><div class="n counter">63</div><div class="d">= clientes que volvieron</div></div><div class="tile"><div class="k">Recurrencia</div><div class="n">+28%</div><div class="d">frente a no tener tarjeta</div></div></div>';wrap.appendChild(panel);
     var promo=el('button','btn','Enviar promo a quien no vuelve hace 30 días');wrap.appendChild(promo);var pout=el('div');wrap.appendChild(pout);
-    promo.onclick=function(){pout.innerHTML='<div class="note-ok"><b>Notificación enviada a 48 clientes dormidos:</b><br>«Le echamos de menos 💈 Vuelva esta semana y le sumamos 2 visitas a su tarjeta.»</div>';promo.disabled=true;
+    promo.onclick=function(){pout.innerHTML='<div class="note-ok"><b>Notificación enviada a 48 clientes dormidos:</b><br>«Le echamos de menos. Vuelva esta semana y le sumamos 2 visitas a su tarjeta.»</div>';promo.disabled=true;
       setTimeout(function(){pout.innerHTML+='<div style="margin-top:12px;display:flex;gap:14px;align-items:baseline"><span class="big-n counter">19</span><span style="font-size:.84rem;color:var(--muted)">reservaron de nuevo,<br>sin que usted hiciera nada</span></div>';},1400);};
     var ej=el('div','ej');ej.textContent='Datos de muestra.';wrap.appendChild(ej);
   }
@@ -738,11 +740,11 @@
   if(pm){
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var scenes=[
-      {t:'Atención 24/7',s:'responde y agenda solo',html:'<div class="b you">¿Tienen hora para hoy?</div><div class="b biz">¡Sí! A las 17:00 ¿le agendo?</div><div class="b you">Dale, gracias</div><div class="b biz">✓ Agendado. Le recuerdo el día antes 🙌</div>'},
+      {t:'Atención 24/7',s:'responde y agenda solo',html:'<div class="b you">¿Tienen hora para hoy?</div><div class="b biz">¡Sí! A las 17:00 ¿le agendo?</div><div class="b you">Dale, gracias</div><div class="b biz">✓ Agendado. Le recuerdo el día antes</div>'},
       {t:'Cobros',s:'cobra sin perseguir',html:'<div class="scene-card"><div class="sc-row"><span>Factura #1042</span><span class="sc-pill ok">Pagado</span></div><div class="sc-row"><span class="sc-mut">Cliente</span><span>J. Pérez</span></div><div class="sc-big">$12.000 cobrados</div><div class="sc-mut">enlace de pago enviado solo</div></div>'},
       {t:'Reseñas',s:'más opiniones, mejor nota',html:'<div class="scene-card"><div class="sc-stars">★★★★★</div><div>«Me atendieron al toque, súper claros.»</div><div class="sc-row" style="margin-top:8px"><span class="sc-mut">Calificación</span><span>4.2 → <b style="color:#ff5b4d">4.6</b></span></div></div>'},
       {t:'Reactivación',s:'recupera clientes dormidos',html:'<div class="scene-card"><div class="sc-mut">Campaña a clientes sin volver</div><div class="sc-big">142 mensajes · 12 volvieron</div><div class="sc-row"><span class="sc-mut">Ingreso recuperado</span><span style="color:#ff5b4d;font-weight:700">$540</span></div></div>'},
-      {t:'Precios al instante',s:'la misma info, a cualquier hora',html:'<div class="b you">¿Cuánto cuesta y atienden mañana?</div><div class="b biz">Desde $180.000. Mañana tengo 10:30 o 17:00 ¿le agendo? 🙂</div><div class="b you">Las 10:30</div><div class="b biz">✓ Agendado. Le llega la confirmación ahora</div>'}
+      {t:'Precios al instante',s:'la misma info, a cualquier hora',html:'<div class="b you">¿Cuánto cuesta y atienden mañana?</div><div class="b biz">Desde $180.000. Mañana tengo 10:30 o 17:00 ¿le agendo?</div><div class="b you">Las 10:30</div><div class="b biz">✓ Agendado. Le llega la confirmación ahora</div>'}
     ];
     var i=0;
     function dots(){if(!pdots)return;pdots.innerHTML='';scenes.forEach(function(_,k){pdots.appendChild(el('span','dot'+(k===i?' on':'')))})}
