@@ -574,11 +574,11 @@
     btn.onclick=function(){btn.disabled=true;stat.textContent='';var cs=stage.querySelector('.callscr');cs.querySelector('.st').textContent='Llamando…';
       setTimeout(function(){cs.classList.add('missed');cs.querySelector('.ring').textContent='✕';cs.querySelector('.st').textContent='Llamada perdida · 20:14';},1400);
       setTimeout(function(){stage.innerHTML='';var body=el('div','pf-body');stage.appendChild(body);msg(body,'El local estaba cerrado. Antes, aquí se perdía el cliente.','sys');
-        setTimeout(function(){msg(body,'Hola, vimos que nos llamó y no alcanzamos a contestar. ¿En qué le ayudamos?','biz');var s=msg(body,'','sys');s.textContent='Enviado automático · 18 s después';},500);
-        setTimeout(function(){msg(body,'Hola, quería saber si tienen hora para mañana','you')},1700);
-        setTimeout(function(){typing(body,function(){msg(body,'¡Claro! Tengo mañana 10:30 o 17:00. ¿Cuál le acomoda?','biz')})},2500);
-        setTimeout(function(){msg(body,'10:30 perfecto','you')},4000);
-        setTimeout(function(){typing(body,function(){msg(body,'<b>✓ Cita agendada</b><span class="k">Mañana · 10:30</span>','biz',true)})},4700);
+        setTimeout(function(){msg(body,'Hola, disculpe, recién no alcanzamos a contestarle. ¿En qué le ayudo?','biz');var s=msg(body,'','sys');s.textContent='Enviado solo · 18 s después';},500);
+        setTimeout(function(){msg(body,'Hola, quería ver si tienen hora para mañana','you')},1700);
+        setTimeout(function(){typing(body,function(){msg(body,'Sí, para mañana me queda 10:30 o 17:00. ¿Cuál le dejo?','biz')})},2500);
+        setTimeout(function(){msg(body,'10:30 me sirve','you')},4000);
+        setTimeout(function(){typing(body,function(){msg(body,'<b>Cita agendada</b><span class="k">Mañana · 10:30</span>','biz',true)})},4700);
         setTimeout(function(){stat.innerHTML='<b style="color:var(--green)">Cliente recuperado.</b> Sin esto, el 85% no vuelve a llamar.';btn.disabled=false;btn.textContent='Repetir';},5800);},2600);};
   }
   function dAgenda(b){
@@ -586,8 +586,8 @@
     tt.forEach(function(t){var x=el('button',null,t);x.onclick=function(){if(booked[t])return;book(t,x)};slots.appendChild(x)});b.appendChild(slots);var out=el('div');b.appendChild(out);
     var noshow=el('div');noshow.style.cssText='margin-top:16px;display:flex;gap:18px;align-items:baseline';noshow.innerHTML='<span class="big-n counter" id="ns">—</span><span style="font-size:.84rem;color:var(--muted)">inasistencias al mes<br>con recordatorio automático</span>';
     function book(t,x){booked[t]=true;x.disabled=true;x.textContent='✓ '+t;out.innerHTML='<div class="note-ok"><b>'+t+' agendada.</b> Confirmación enviada y recordatorio programado el día antes.<br><button class="btn sm" id="cancel" style="margin-top:10px">Simular que el cliente cancela</button></div>';$('#ns',b).textContent='8 → 2';
-      $('#cancel',b).onclick=function(){x.disabled=false;x.textContent=t;booked[t]=false;out.innerHTML='<div class="note-ok"><b>Se liberó el hueco de '+t+'.</b> El sistema lo ofreció a la lista de espera…<br><span id="wl" style="color:var(--muted)">buscando…</span></div>';
-        setTimeout(function(){$('#wl',b).innerHTML='<b style="color:var(--green)">Tomado por Carlos R.</b> El hueco no se perdió.';x.disabled=true;x.textContent='✓ '+t;booked[t]=true;},1300);};}
+      $('#cancel',b).onclick=function(){x.disabled=false;x.textContent=t;booked[t]=false;out.innerHTML='<div class="note-ok"><b>Se liberó la hora de '+t+'.</b> Se la ofrecimos solos a la lista de espera…<br><span id="wl" style="color:var(--muted)">buscando…</span></div>';
+        setTimeout(function(){$('#wl',b).innerHTML='<b style="color:var(--green)">La tomó Carlos R.</b> La hora no se perdió.';x.disabled=true;x.textContent='✓ '+t;booked[t]=true;},1300);};}
     b.appendChild(noshow);
   }
   function dCotiza(b){
@@ -609,18 +609,18 @@
   function dReputa(b){
     b.appendChild(el('span','lbl','Al terminar, el cliente califica'));var stars=el('div','stars');var rout=el('div');
     for(var i=1;i<=5;i++){(function(i){var s=el('button',null,'★');s.onclick=function(){Array.prototype.forEach.call(stars.children,function(c,ix){c.className=ix<i?'lit':''});
-      if(i>=4)rout.innerHTML='<div class="note-ok">«¡Gracias! ¿Nos deja su reseña en Google? Le dejo el enlace directo.»<br><span style="color:var(--muted)">Las buenas opiniones se publican solas.</span></div>';
-      else rout.innerHTML='<div class="note-ok">«Lamentamos que no fuera como esperaba. ¿Nos cuenta qué pasó para resolverlo?»<br><span style="color:var(--muted)">La queja llega a usted en privado, no a Google.</span></div>';};stars.appendChild(s)})(i)}
+      if(i>=4)rout.innerHTML='<div class="note-ok">«Gracias, de verdad. Si tiene un minuto, ¿nos deja una reseña en Google? Le dejo el enlace directo.»<br><span style="color:var(--muted)">Las buenas opiniones se publican solas.</span></div>';
+      else rout.innerHTML='<div class="note-ok">«Lamento que no saliera como esperaba. ¿Me cuenta qué pasó? Lo quiero resolver.»<br><span style="color:var(--muted)">La queja le llega a usted en privado, no a Google.</span></div>';};stars.appendChild(s)})(i)}
     b.appendChild(stars);b.appendChild(rout);
     var dash=el('div');dash.style.marginTop='20px';dash.innerHTML='<span class="lbl">Su reputación, al día</span><div class="dash"><div class="tile"><div class="k">Calificación</div><div class="n">4.2 → <span class="counter">4.6</span></div><div class="d">últimos 60 días</div></div><div class="tile"><div class="k">Reseñas nuevas</div><div class="n counter">+38</div><div class="d">pedidas solas</div></div></div><div style="margin-top:12px"><div class="rev"><span class="s">★★★★★</span><span>«Me atendieron al toque, súper claros con los precios.»</span></div><div class="rev"><span class="s">★★★★★</span><span>«Agendé por WhatsApp en dos minutos.»</span></div></div><div class="ej" style="margin-top:8px">Datos de muestra.</div>';b.appendChild(dash);
   }
   function dCobros(b){
-    var data=[['#1042','J. Pérez','$180','pend','Pendiente'],['#1039','Comercial RL','$540','venc','Vencida'],['#1044','M. Soto','$95','pend','Pendiente']];
+    var data=[['#1042','J. Pérez','$38.000','pend','Pendiente'],['#1039','Comercial RL','$182.500','venc','Vencida'],['#1044','M. Soto','$24.900','pend','Pendiente']];
     var t=el('table','tbl');t.innerHTML='<tr><th>Factura</th><th>Cliente</th><th>Monto</th><th>Estado</th></tr>';data.forEach(function(r,i){var tr=el('tr');tr.innerHTML='<td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="pill '+r[3]+'" id="p'+i+'">'+r[4]+'</span></td>';t.appendChild(tr)});b.appendChild(t);
     var btn=el('button','btn','Activar cobranza automática');btn.style.marginTop='16px';b.appendChild(btn);var out=el('div');b.appendChild(out);
-    btn.onclick=function(){out.innerHTML='<div class="note-ok"><b>Recordatorios enviados:</b><br>«Hola, le recordamos su factura pendiente. Puede pagarla desde este enlace seguro.»</div>';
+    btn.onclick=function(){out.innerHTML='<div class="note-ok"><b>Recordatorios enviados:</b><br>«Hola, le recuerdo la factura que quedó pendiente. Si quiere la deja lista desde este enlace, es seguro.»</div>';
       setTimeout(function(){['p0','p2'].forEach(function(id){var e=$('#'+id,b);e.className='pill paid';e.textContent='Pagado'})},1200);
-      setTimeout(function(){var e=$('#p1',b);e.className='pill paid';e.textContent='Pagado';out.innerHTML+='<div style="margin-top:14px;display:flex;gap:16px;align-items:baseline"><span class="big-n counter">$815</span><span style="font-size:.84rem;color:var(--muted)">cobrado esta semana,<br>sin perseguir a nadie</span></div>';},2400);btn.disabled=true;};
+      setTimeout(function(){var e=$('#p1',b);e.className='pill paid';e.textContent='Pagado';out.innerHTML+='<div style="margin-top:14px;display:flex;gap:16px;align-items:baseline"><span class="big-n counter">$245.400</span><span style="font-size:.84rem;color:var(--muted)">cobrado esta semana,<br>sin perseguir a nadie</span></div>';},2400);btn.disabled=true;};
   }
   function dPanel(b){
     var days=['lun','mar','mié','jue','vie','sáb','dom'];
@@ -668,14 +668,14 @@
     var btn=el('button','btn wa','Enviar pedido y pagar');btn.style.marginTop='14px';b.appendChild(btn);var out=el('div');b.appendChild(out);
     function draw(){var s=0;items.forEach(function(it,i){$('#q'+i,b).textContent=cart[i]||0;s+=(cart[i]||0)*it[1]});$('#tot',b).textContent='$'+s.toLocaleString('es-CL');btn.dataset.s=s;}
     btn.onclick=function(){var s=+btn.dataset.s||0;if(s===0){out.innerHTML='<div class="note-ok">Agregue algo al pedido para continuar.</div>';return;}out.innerHTML='<div class="note-ok"><b>Pedido recibido.</b> Enlace de pago enviado al cliente por WhatsApp…<br><span id="pay" style="color:var(--muted)">esperando pago…</span></div>';
-      setTimeout(function(){$('#pay',b).innerHTML='<b style="color:var(--green)">✓ Pago recibido · $'+s.toLocaleString('es-CL')+'</b><br>Pedido confirmado, sin manejar efectivo ni idas y vueltas.';},1500);btn.disabled=true;};
+      setTimeout(function(){$('#pay',b).innerHTML='<b style="color:var(--green)">Pago recibido · $'+s.toLocaleString('es-CL')+'</b><br>Pedido confirmado, sin manejar efectivo ni idas y vueltas.';},1500);btn.disabled=true;};
     draw();
   }
   function dPreadmision(b){
     b.appendChild(el('span','lbl','El cliente completa sus datos antes de llegar'));var f=el('div');f.innerHTML='<div class="field"><span class="lbl">Nombre</span><input id="pa-n" placeholder="María López"></div><div class="field"><span class="lbl">Motivo de la visita</span><select id="pa-m"><option>Primera consulta</option><option>Control</option><option>Trámite / documentos</option></select></div><div class="field"><span class="lbl">Adjuntar documento</span><div class="filebox" id="pa-file">Toque para adjuntar un documento (ejemplo)</div></div>';b.appendChild(f);
-    var got=false;$('#pa-file',b).onclick=function(){got=true;this.textContent='✓ orden_medica.pdf adjuntada';this.style.color='var(--green)';};
+    var got=false;$('#pa-file',b).onclick=function(){got=true;this.textContent='orden_medica.pdf adjuntada';this.style.color='var(--green)';};
     var btn=el('button','btn','Enviar antes de la cita');b.appendChild(btn);var out=el('div');b.appendChild(out);
-    btn.onclick=function(){var n=($('#pa-n',b).value||'María López');out.innerHTML='<div class="note-ok"><b>✓ Todo listo, '+n.split(' ')[0]+'.</b> Cuando llegue, pasa directo: su ficha ya está completa'+(got?' y su documento, cargado':'')+'.<br><span style="color:var(--muted)">Sin filas ni llenar papeles en recepción.</span></div><div class="ej" style="margin-top:8px">El negocio recibe la ficha lista antes de que el cliente llegue.</div>';btn.disabled=true;};
+    btn.onclick=function(){var n=($('#pa-n',b).value||'María López');out.innerHTML='<div class="note-ok"><b>Listo, '+n.split(' ')[0]+'.</b> Cuando llegue, pasa directo: su ficha ya está completa'+(got?' y su documento, cargado':'')+'.<br><span style="color:var(--muted)">Sin filas ni llenar papeles en recepción.</span></div><div class="ej" style="margin-top:8px">El negocio recibe la ficha lista antes de que el cliente llegue.</div>';btn.disabled=true;};
   }
 
   function dFideliza(b){
@@ -688,16 +688,16 @@
       var done=visits>=target;card.className='loycard'+(done?' done':'');
       var s='<span class="wal">Apple / Google Wallet</span><div class="bz">'+biz+'</div><div class="tier">Tarjeta de fidelización · sin apps</div><div class="stamps">';
       for(var k=0;k<target;k++){s+='<div class="stamp'+(k<visits?' on':'')+(pop&&k===visits-1?' pop':'')+'">'+(k<visits?'★':'')+'</div>';}
-      s+='</div><div class="rw">'+(done?'¡'+reward+' desbloqueado!':(visits+' de '+target+' visitas · le faltan '+(target-visits)+' para su '+reward.toLowerCase()))+'</div>';
+      s+='</div><div class="rw">'+(done?reward+' conseguido':(visits+' de '+target+' visitas · le faltan '+(target-visits)+' para su '+reward.toLowerCase()))+'</div>';
       card.innerHTML=s;
     }
     render(false);
     var row=el('div');row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;align-items:center';wrap.appendChild(row);
     var save=el('button','btn','Añadir a mi Wallet');var vbtn=el('button','btn sm','Registrar visita');row.appendChild(save);row.appendChild(vbtn);
-    save.onclick=function(){save.textContent='✓ Guardada en Wallet';save.disabled=true;note.innerHTML='<div class="note-ok">Guardada en el móvil del cliente <b>sin instalar ninguna app</b>. Las promociones le llegan como notificación, igual que una tarjeta de embarque.</div>';};
+    save.onclick=function(){save.textContent='Guardada en Wallet';save.disabled=true;note.innerHTML='<div class="note-ok">Queda en el móvil del cliente <b>sin instalar ninguna app</b>. Las promociones le llegan como notificación, igual que una tarjeta de embarque.</div>';};
     vbtn.onclick=function(){
       if(visits<target){visits++;render(true);setTimeout(function(){render(false)},300);}
-      if(visits>=target){note.innerHTML='<div class="note-ok"><b>¡Premio desbloqueado!</b> El cliente recibe su '+reward.toLowerCase()+' y la tarjeta arranca un ciclo nuevo. Ese es el gancho para que vuelva una y otra vez.<br><button class="btn sm" id="loy-reset" style="margin-top:10px">Empezar otro ciclo</button></div>';var r=$('#loy-reset',b);if(r)r.onclick=function(){visits=0;render(false);note.innerHTML='';save.disabled=false;save.textContent='Añadir a mi Wallet';};}
+      if(visits>=target){note.innerHTML='<div class="note-ok"><b>Premio conseguido.</b> El cliente recibe su '+reward.toLowerCase()+' y la tarjeta empieza de nuevo. Es lo que hace que vuelva.<br><button class="btn sm" id="loy-reset" style="margin-top:10px">Empezar otro ciclo</button></div>';var r=$('#loy-reset',b);if(r)r.onclick=function(){visits=0;render(false);note.innerHTML='';save.disabled=false;save.textContent='Añadir a mi Wallet';};}
     };
     var panel=el('div');panel.innerHTML='<span class="lbl">El negocio lo ve todo en un panel</span><div class="dash"><div class="tile"><div class="k">Clientes con tarjeta</div><div class="n counter">214</div><div class="d">+37 este mes</div></div><div class="tile"><div class="k">Visitas registradas</div><div class="n">1.080</div><div class="d">media 5,0 por cliente</div></div><div class="tile"><div class="k">Premios canjeados</div><div class="n counter">63</div><div class="d">= clientes que volvieron</div></div><div class="tile"><div class="k">Recurrencia</div><div class="n">+28%</div><div class="d">frente a no tener tarjeta</div></div></div>';wrap.appendChild(panel);
     var promo=el('button','btn','Enviar promo a quien no vuelve hace 30 días');wrap.appendChild(promo);var pout=el('div');wrap.appendChild(pout);
@@ -712,10 +712,10 @@
     var foot=el('div','pf-foot');var inp=el('input');inp.placeholder='Pregunte un precio…';var snd=el('button','snd');snd.innerHTML=SEND;foot.appendChild(inp);foot.appendChild(snd);p.scr.appendChild(foot);
     function biz(t,cb){typing(body,function(){msg(body,t,'biz');cb&&cb()})}
     function opt(a){qr.innerHTML='';a.forEach(function(it){var x=el('button',null,it.t);x.onclick=it.go;qr.appendChild(x)})}
-    function start(){body.innerHTML='';msg(body,'¡Hola! Le doy precios e información al instante, a cualquier hora y siempre la misma. ¿Qué necesita?','biz');opt([{t:'¿Cuánto cuesta?',go:q1},{t:'¿Qué incluye?',go:q2},{t:'¿Atienden hoy?',go:q3}])}
+    function start(){body.innerHTML='';msg(body,'Hola. Dígame qué necesita y le paso el precio al momento, la misma información a cualquier hora. ¿Qué busca?','biz');opt([{t:'¿Cuánto cuesta?',go:q1},{t:'¿Qué incluye?',go:q2},{t:'¿Atienden hoy?',go:q3}])}
     function q1(){msg(body,'¿Cuánto cuesta?','you');opt([]);biz('Depende de su caso, pero para que se haga una idea:',function(){msg(body,'<b>Plan estándar · $180.000–$240.000</b><span class="k">Visita + informe + seguimiento</span>','biz',true);biz('¿Le agendo una visita sin costo para ajustar el precio a lo suyo?',function(){opt([{t:'Sí, agendar',go:q3},{t:'¿Qué incluye?',go:q2}])})})}
     function q2(){msg(body,'¿Qué incluye?','you');opt([]);biz('La primera visita, el informe con el detalle y el seguimiento hasta cerrar. Sin sorpresas: el precio que le digo es el que paga.',function(){opt([{t:'¿Cuánto cuesta?',go:q1},{t:'Agendar',go:q3}])})}
-    function q3(){msg(body,'¿Atienden hoy?','you');opt([]);biz('Sí, hoy tengo horas libres. ¿Le reservo una? Se la confirmo al instante, aunque sean las 11 de la noche.',function(){msg(body,'<b>✓ La misma info, siempre</b><span class="k">24/7 · sin esperar a horario de oficina</span>','biz',true);opt([{t:'Empezar de nuevo',go:start}])})}
+    function q3(){msg(body,'¿Atienden hoy?','you');opt([]);biz('Sí, hoy me quedan horas libres. ¿Le reservo una? Se la confirmo al momento, aunque sean las 11 de la noche.',function(){msg(body,'<b>La misma info, siempre</b><span class="k">24/7 · sin esperar a horario de oficina</span>','biz',true);opt([{t:'Empezar de nuevo',go:start}])})}
     function handle(q){var l=q.toLowerCase();if(/cuant|precio|vale|cuesta|\$/.test(l))return q1();if(/inclu|detalle|trae/.test(l))return q2();if(/hoy|hora|dispon|agend|cita/.test(l))return q3();msg(body,q,'you');biz('Con gusto. ¿Quiere que le pase precios o que le agende una visita?',function(){opt([{t:'Precios',go:q1},{t:'Agendar',go:q3}])})}
     snd.onclick=function(){if(inp.value.trim()){handle(inp.value.trim());inp.value=''}};inp.onkeydown=function(e){if(e.key==='Enter'&&inp.value.trim()){handle(inp.value.trim());inp.value=''}};start();
   }
@@ -778,7 +778,7 @@
     diagStep.innerHTML='';var wrap=el('div','reco ro');diagStep.appendChild(wrap);
     var rub=dxState.rub||'su negocio';
     var h='<div class="dxq" style="margin-top:0">Diagnóstico de '+esc(rub)+' · '+idxs.length+' punto'+(idxs.length>1?'s':'')+' a mejorar</div><div class="dxplan">';
-    idxs.forEach(function(i,n){var d=DX[i],s=solById(d.sol);h+='<div class="dxcard"><div class="pr">'+(n===0?'Por aquí empezaríamos':'También mejoramos')+'</div><h4>'+esc(d.t)+'</h4><div class="lose">'+d.lose+'</div><div class="fix">✓ Lo arreglamos con <b>'+esc(s.n)+'</b> <button class="go" data-sol="'+d.sol+'">ver la demo →</button></div></div>'});
+    idxs.forEach(function(i,n){var d=DX[i],s=solById(d.sol);h+='<div class="dxcard"><div class="pr">'+(n===0?'Por aquí empezaríamos':'También mejoramos')+'</div><h4>'+esc(d.t)+'</h4><div class="lose">'+d.lose+'</div><div class="fix">Lo arreglamos con <b>'+esc(s.n)+'</b> <button class="go" data-sol="'+d.sol+'">ver la demo →</button></div></div>'});
     h+='</div>';
     var list=idxs.map(function(i){return DX[i].t.toLowerCase()}).join('; ');
     var waTxt='Hola'+(dxState.rub?', tengo una '+dxState.rub.toLowerCase():'')+'. Hice el diagnóstico en su web y me salieron estos puntos: '+list+'. Me gustaría ver cómo lo arreglarían en mi negocio.';
@@ -834,11 +834,11 @@
   if(pm){
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var scenes=[
-      {t:'Atención 24/7',s:'responde y agenda solo',html:'<div class="b you">¿Tienen hora para hoy?</div><div class="b biz">¡Sí! A las 17:00 ¿le agendo?</div><div class="b you">Dale, gracias</div><div class="b biz">✓ Agendado. Le recuerdo el día antes</div>'},
+      {t:'Atención 24/7',s:'responde y agenda solo',html:'<div class="b you">¿Tienen hora para hoy?</div><div class="b biz">Sí, a las 17:00 ¿le agendo?</div><div class="b you">Dale, gracias</div><div class="b biz">Agendado. Le recuerdo el día antes</div>'},
       {t:'Cobros',s:'cobra sin perseguir',html:'<div class="scene-card"><div class="sc-row"><span>Factura #1042</span><span class="sc-pill ok">Pagado</span></div><div class="sc-row"><span class="sc-mut">Cliente</span><span>J. Pérez</span></div><div class="sc-big">$12.000 cobrados</div><div class="sc-mut">enlace de pago enviado solo</div></div>'},
       {t:'Reseñas',s:'más opiniones, mejor nota',html:'<div class="scene-card"><div class="sc-stars">★★★★★</div><div>«Me atendieron al toque, súper claros.»</div><div class="sc-row" style="margin-top:8px"><span class="sc-mut">Calificación</span><span>4.2 → <b style="color:#ff5b4d">4.6</b></span></div></div>'},
-      {t:'Reactivación',s:'recupera clientes dormidos',html:'<div class="scene-card"><div class="sc-mut">Campaña a clientes sin volver</div><div class="sc-big">142 mensajes · 12 volvieron</div><div class="sc-row"><span class="sc-mut">Ingreso recuperado</span><span style="color:#ff5b4d;font-weight:700">$540</span></div></div>'},
-      {t:'Precios al instante',s:'la misma info, a cualquier hora',html:'<div class="b you">¿Cuánto cuesta y atienden mañana?</div><div class="b biz">Desde $180.000. Mañana tengo 10:30 o 17:00 ¿le agendo?</div><div class="b you">Las 10:30</div><div class="b biz">✓ Agendado. Le llega la confirmación ahora</div>'}
+      {t:'Reactivación',s:'recupera clientes dormidos',html:'<div class="scene-card"><div class="sc-mut">Campaña a clientes sin volver</div><div class="sc-big">142 mensajes · 11 volvieron</div><div class="sc-row"><span class="sc-mut">Ingreso recuperado</span><span style="color:#ff5b4d;font-weight:700">$486.000</span></div></div>'},
+      {t:'Precios al instante',s:'la misma info, a cualquier hora',html:'<div class="b you">¿Cuánto cuesta y atienden mañana?</div><div class="b biz">Desde $180.000. Mañana tengo 10:30 o 17:00 ¿le agendo?</div><div class="b you">Las 10:30</div><div class="b biz">Agendado. Le llega la confirmación ahora</div>'}
     ];
     var i=0;
     function dots(){if(!pdots)return;pdots.innerHTML='';scenes.forEach(function(_,k){pdots.appendChild(el('span','dot'+(k===i?' on':'')))})}
