@@ -3,13 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Soluciones que trabajan por su negocio</title>
+<title>Cúspide · Soluciones que trabajan por su negocio</title>
 <meta name="description" content="Automatización a medida para negocios: responde, agenda, cotiza, cobra, vende y recupera clientes. Vea cada solución funcionando.">
 <meta name="theme-color" content="#e0241b">
 <meta property="og:title" content="Soluciones que trabajan por su negocio">
 <meta property="og:description" content="Responde, agenda, cotiza, cobra y recupera clientes — en automático. Vea cada solución funcionando.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e0241b'/%3E%3C/svg%3E">
+<meta property="og:site_name" content="Cúspide">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://cuspide.co/">
+<meta property="og:image" content="https://cuspide.co/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soluciones que trabajan por su negocio">
+<meta name="twitter:description" content="Responde, agenda, cotiza, cobra y recupera clientes — en automático. Vea cada solución funcionando.">
+<meta name="twitter:image" content="https://cuspide.co/og.png">
+<link rel="canonical" href="https://cuspide.co/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e0241b'/%3E%3Cpath d='M16 74 L44 32 L58 52 L70 38 L84 74 Z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -379,11 +390,11 @@
   <div class="catalog" id="catalog">
     <section class="hero">
       <div class="hero-l">
-        <div class="lab reveal">Automatización a medida para su negocio</div>
+        <div class="lab reveal">Automatización a medida para pymes de Latinoamérica</div>
         <h1 class="reveal r2">Su negocio pierde clientes por todo lo que <em>no alcanza a hacer</em>.</h1>
-        <p class="reveal r3">Una llamada que no entra, una cita que se olvida, una cotización sin seguimiento, un cobro que nadie persiguió. Lo resolvemos por usted, a su medida. Elija el que más le suena y véalo funcionando.</p>
+        <p class="reveal r3">Llamadas sin contestar, citas que se olvidan, cobros que nadie persigue. Lo resolvemos por usted, a su medida: elija lo que le suene y véalo funcionando.</p>
         <div class="verbs reveal r4"><span>Responde</span><span>Agenda</span><span>Cotiza</span><span>Vende</span><span>Cobra</span><span>Mide</span></div>
-        <div class="cta-row reveal r4"><a class="btn big" href="#soluciones" data-nav>Ver las soluciones</a><a class="btn big ghost" href="#diag" data-nav>Diagnóstico gratis</a></div>
+        <div class="cta-row reveal r4"><a class="btn big wa" id="hero-wa" target="_blank" rel="noopener">Escríbanos por WhatsApp</a><a class="btn big ghost" href="#soluciones" data-nav>Ver las soluciones</a></div>
         <div class="trust reveal r4"><span>&#10003; Sin compromiso</span><span>&#10003; Lo construimos nosotros</span><span>&#10003; No cambia cómo trabaja hoy</span></div>
       </div>
       <div class="hero-r reveal r3">
@@ -618,9 +629,17 @@
     var data=[['#1042','J. Pérez','$38.000','pend','Pendiente'],['#1039','Comercial RL','$182.500','venc','Vencida'],['#1044','M. Soto','$24.900','pend','Pendiente']];
     var t=el('table','tbl');t.innerHTML='<tr><th>Factura</th><th>Cliente</th><th>Monto</th><th>Estado</th></tr>';data.forEach(function(r,i){var tr=el('tr');tr.innerHTML='<td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="pill '+r[3]+'" id="p'+i+'">'+r[4]+'</span></td>';t.appendChild(tr)});b.appendChild(t);
     var btn=el('button','btn','Activar cobranza automática');btn.style.marginTop='16px';b.appendChild(btn);var out=el('div');b.appendChild(out);
-    btn.onclick=function(){out.innerHTML='<div class="note-ok"><b>Recordatorios enviados:</b><br>«Hola, le recuerdo la factura que quedó pendiente. Si quiere la deja lista desde este enlace, es seguro.»</div>';
-      setTimeout(function(){['p0','p2'].forEach(function(id){var e=$('#'+id,b);e.className='pill paid';e.textContent='Pagado'})},1200);
-      setTimeout(function(){var e=$('#p1',b);e.className='pill paid';e.textContent='Pagado';out.innerHTML+='<div style="margin-top:14px;display:flex;gap:16px;align-items:baseline"><span class="big-n counter">$245.400</span><span style="font-size:.84rem;color:var(--muted)">cobrado esta semana,<br>sin perseguir a nadie</span></div>';},2400);btn.disabled=true;};
+    function pay(i){var e=$('#p'+i,b);if(e){e.className='pill paid';e.textContent='Pagado'}}
+    btn.onclick=function(){btn.disabled=true;
+      out.innerHTML='<div class="lbl">La cobranza sigue sola, con buen tono y sin que usted persiga a nadie</div><ul class="tl" id="tlc">'+
+        '<li id="c0"><span class="d">Día 0</span><span>«Hola, le recuerdo la factura #1042 que quedó pendiente. Si quiere, la deja lista desde este enlace seguro.»</span></li>'+
+        '<li id="c1"><span class="d">Día 0</span><span style="color:var(--green);font-weight:600">J. Pérez y M. Soto pagaron desde el enlace, sin llamadas.</span></li>'+
+        '<li id="c2"><span class="d">Día 3</span><span>«Hola, ¿alcanzó a ver la factura #1039? Cualquier duda le ayudo, sin apuro.»</span></li>'+
+        '<li id="c3"><span class="d">Día 4</span><span style="color:var(--green);font-weight:600">Comercial RL pagó la factura vencida.</span></li>'+
+        '</ul>';
+      var steps=[function(){},function(){pay(0);pay(2)},function(){},function(){pay(1);
+        out.innerHTML+='<div style="margin-top:14px;display:flex;gap:16px;align-items:baseline"><span class="big-n counter">$245.400</span><span style="font-size:.84rem;color:var(--muted)">cobrados: el 100% de la cartera<br>vencida, sin perseguir a nadie</span></div>';}];
+      ['c0','c1','c2','c3'].forEach(function(id,k){setTimeout(function(){var e=$('#'+id,b);if(e)e.classList.add('on');steps[k]()},600+k*1100)});};
   }
   function dPanel(b){
     var days=['lun','mar','mié','jue','vie','sáb','dom'];
@@ -675,7 +694,12 @@
     b.appendChild(el('span','lbl','El cliente completa sus datos antes de llegar'));var f=el('div');f.innerHTML='<div class="field"><span class="lbl">Nombre</span><input id="pa-n" placeholder="María López"></div><div class="field"><span class="lbl">Motivo de la visita</span><select id="pa-m"><option>Primera consulta</option><option>Control</option><option>Trámite / documentos</option></select></div><div class="field"><span class="lbl">Adjuntar documento</span><div class="filebox" id="pa-file">Toque para adjuntar un documento (ejemplo)</div></div>';b.appendChild(f);
     var got=false;$('#pa-file',b).onclick=function(){got=true;this.textContent='orden_medica.pdf adjuntada';this.style.color='var(--green)';};
     var btn=el('button','btn','Enviar antes de la cita');b.appendChild(btn);var out=el('div');b.appendChild(out);
-    btn.onclick=function(){var n=($('#pa-n',b).value||'María López');out.innerHTML='<div class="note-ok"><b>Listo, '+n.split(' ')[0]+'.</b> Cuando llegue, pasa directo: su ficha ya está completa'+(got?' y su documento, cargado':'')+'.<br><span style="color:var(--muted)">Sin filas ni llenar papeles en recepción.</span></div><div class="ej" style="margin-top:8px">El negocio recibe la ficha lista antes de que el cliente llegue.</div>';btn.disabled=true;};
+    btn.onclick=function(){var n=($('#pa-n',b).value||'María López');var mo=($('#pa-m',b).value||'Primera consulta');btn.disabled=true;
+      out.innerHTML='<div class="note-ok"><b>Enviando su ficha…</b></div>';
+      setTimeout(function(){out.innerHTML='<div class="note-ok"><b>Listo, '+n.split(' ')[0]+'.</b> Cuando llegue, pasa directo: su ficha ya está completa'+(got?' y su documento, cargado':'')+'.<br><span style="color:var(--muted)">Sin filas ni llenar papeles en recepción.</span></div>'+
+        '<div class="lbl" style="margin-top:14px">Lo que le llega al negocio antes de que usted llegue</div>'+
+        '<div class="note-ok"><b>Ficha nueva · '+n+'</b><span class="k">'+mo+(got?' · orden_medica.pdf':'')+' · lista para atender</span></div>'+
+        '<div class="ej" style="margin-top:8px">El negocio recibe la ficha completa antes de que el cliente llegue.</div>';},900);};
   }
 
   function dFideliza(b){
@@ -795,6 +819,7 @@
   var cm=$('#c-mail');if(cm){cm.href='mailto:'+MAIL;var ss=cm.querySelector('.s');if(ss)ss.textContent=MAIL;}
   var mcta=$('#mcta');if(mcta)mcta.href=waLink('Hola, me interesan sus soluciones para mi negocio.');
   var hwa=$('#h-wa');if(hwa)hwa.href=waLink('Hola, vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
+  var herowa=$('#hero-wa');if(herowa)herowa.href=waLink('Hola, vi su web y me gustaría ver cómo se verían sus soluciones en mi negocio.');
   var midwa=$('#mid-wa');if(midwa)midwa.href=waLink('Hola, vi sus soluciones y me gustaría que me muestren cómo se verían en mi negocio.');
 
   // personalización desde el enlace del correo: ...?n=Nombre+del+negocio
@@ -807,7 +832,20 @@
       if(cwa)cwa.href=waLink('Hola, soy de '+qn+'. Vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
       if(mcta)mcta.href=waLink('Hola, soy de '+qn+'. Me interesan sus soluciones.');
       if(hwa)hwa.href=waLink('Hola, soy de '+qn+'. Vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
+      if(herowa)herowa.href=waLink('Hola, soy de '+qn+'. Vi su web y me gustaría ver cómo se verían sus soluciones en mi negocio.');
       if(midwa)midwa.href=waLink('Hola, soy de '+qn+'. Vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
+    }
+  }catch(e){}
+
+  // pre-rellenar el diagnóstico por rubro desde el enlace del correo: ...?r=centro-medico
+  try{
+    var qrr=new URLSearchParams(location.search).get('r');
+    if(qrr){
+      var w=qrr.toLowerCase().replace(/[^a-z]/g,'');
+      var rmap={inmobiliaria:'Inmobiliaria',centromedico:'Clínica / centro médico',clinica:'Clínica / centro médico',medico:'Clínica / centro médico',salud:'Clínica / centro médico',automotora:'Automotora',concesionario:'Automotora',taller:'Automotora',saloneventos:'Salón de eventos',eventos:'Salón de eventos',salon:'Salón de eventos',instituto:'Instituto / academia',academia:'Instituto / academia',idiomas:'Instituto / academia',colegio:'Instituto / academia',veterinaria:'Veterinaria',vet:'Veterinaria',estetica:'Medicina estética',esteticamedica:'Medicina estética',hotel:'Hotel',hostal:'Hotel',despacho:'Despacho / consultora',consultora:'Despacho / consultora',abogados:'Despacho / consultora',asesoria:'Despacho / consultora'};
+      var tgt=rmap[w]||null;
+      if(tgt){var grp=document.querySelectorAll('#diag-step .dxopts')[0];
+        if(grp)Array.prototype.forEach.call(grp.querySelectorAll('button'),function(bt){if(bt.textContent===tgt)bt.click()});}
     }
   }catch(e){}
 
