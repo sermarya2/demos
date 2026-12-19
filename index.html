@@ -3,13 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Soluciones que trabajan por su negocio</title>
+<title>Cúspide · Soluciones que trabajan por su negocio</title>
 <meta name="description" content="Automatización a medida para negocios: responde, agenda, cotiza, cobra, vende y recupera clientes. Vea cada solución funcionando.">
 <meta name="theme-color" content="#e0241b">
 <meta property="og:title" content="Soluciones que trabajan por su negocio">
 <meta property="og:description" content="Responde, agenda, cotiza, cobra y recupera clientes — en automático. Vea cada solución funcionando.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e0241b'/%3E%3C/svg%3E">
+<meta property="og:site_name" content="Cúspide">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://cuspide.co/">
+<meta property="og:image" content="https://cuspide.co/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soluciones que trabajan por su negocio">
+<meta name="twitter:description" content="Responde, agenda, cotiza, cobra y recupera clientes — en automático. Vea cada solución funcionando.">
+<meta name="twitter:image" content="https://cuspide.co/og.png">
+<link rel="canonical" href="https://cuspide.co/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e0241b'/%3E%3Cpath d='M16 74 L44 32 L58 52 L70 38 L84 74 Z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -683,7 +694,12 @@
     b.appendChild(el('span','lbl','El cliente completa sus datos antes de llegar'));var f=el('div');f.innerHTML='<div class="field"><span class="lbl">Nombre</span><input id="pa-n" placeholder="María López"></div><div class="field"><span class="lbl">Motivo de la visita</span><select id="pa-m"><option>Primera consulta</option><option>Control</option><option>Trámite / documentos</option></select></div><div class="field"><span class="lbl">Adjuntar documento</span><div class="filebox" id="pa-file">Toque para adjuntar un documento (ejemplo)</div></div>';b.appendChild(f);
     var got=false;$('#pa-file',b).onclick=function(){got=true;this.textContent='orden_medica.pdf adjuntada';this.style.color='var(--green)';};
     var btn=el('button','btn','Enviar antes de la cita');b.appendChild(btn);var out=el('div');b.appendChild(out);
-    btn.onclick=function(){var n=($('#pa-n',b).value||'María López');out.innerHTML='<div class="note-ok"><b>Listo, '+n.split(' ')[0]+'.</b> Cuando llegue, pasa directo: su ficha ya está completa'+(got?' y su documento, cargado':'')+'.<br><span style="color:var(--muted)">Sin filas ni llenar papeles en recepción.</span></div><div class="ej" style="margin-top:8px">El negocio recibe la ficha lista antes de que el cliente llegue.</div>';btn.disabled=true;};
+    btn.onclick=function(){var n=($('#pa-n',b).value||'María López');var mo=($('#pa-m',b).value||'Primera consulta');btn.disabled=true;
+      out.innerHTML='<div class="note-ok"><b>Enviando su ficha…</b></div>';
+      setTimeout(function(){out.innerHTML='<div class="note-ok"><b>Listo, '+n.split(' ')[0]+'.</b> Cuando llegue, pasa directo: su ficha ya está completa'+(got?' y su documento, cargado':'')+'.<br><span style="color:var(--muted)">Sin filas ni llenar papeles en recepción.</span></div>'+
+        '<div class="lbl" style="margin-top:14px">Lo que le llega al negocio antes de que usted llegue</div>'+
+        '<div class="note-ok"><b>Ficha nueva · '+n+'</b><span class="k">'+mo+(got?' · orden_medica.pdf':'')+' · lista para atender</span></div>'+
+        '<div class="ej" style="margin-top:8px">El negocio recibe la ficha completa antes de que el cliente llegue.</div>';},900);};
   }
 
   function dFideliza(b){
@@ -816,6 +832,18 @@
       if(mcta)mcta.href=waLink('Hola, soy de '+qn+'. Me interesan sus soluciones.');
       if(hwa)hwa.href=waLink('Hola, soy de '+qn+'. Vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
       if(midwa)midwa.href=waLink('Hola, soy de '+qn+'. Vi sus soluciones y me gustaría ver cómo se verían en mi negocio.');
+    }
+  }catch(e){}
+
+  // pre-rellenar el diagnóstico por rubro desde el enlace del correo: ...?r=centro-medico
+  try{
+    var qrr=new URLSearchParams(location.search).get('r');
+    if(qrr){
+      var w=qrr.toLowerCase().replace(/[^a-z]/g,'');
+      var rmap={inmobiliaria:'Inmobiliaria',centromedico:'Clínica / centro médico',clinica:'Clínica / centro médico',medico:'Clínica / centro médico',salud:'Clínica / centro médico',automotora:'Automotora',concesionario:'Automotora',taller:'Automotora',saloneventos:'Salón de eventos',eventos:'Salón de eventos',salon:'Salón de eventos',instituto:'Instituto / academia',academia:'Instituto / academia',idiomas:'Instituto / academia',colegio:'Instituto / academia',veterinaria:'Veterinaria',vet:'Veterinaria',estetica:'Medicina estética',esteticamedica:'Medicina estética',hotel:'Hotel',hostal:'Hotel',despacho:'Despacho / consultora',consultora:'Despacho / consultora',abogados:'Despacho / consultora',asesoria:'Despacho / consultora'};
+      var tgt=rmap[w]||null;
+      if(tgt){var grp=document.querySelectorAll('#diag-step .dxopts')[0];
+        if(grp)Array.prototype.forEach.call(grp.querySelectorAll('button'),function(bt){if(bt.textContent===tgt)bt.click()});}
     }
   }catch(e){}
 
