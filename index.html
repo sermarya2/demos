@@ -618,9 +618,17 @@
     var data=[['#1042','J. Pérez','$38.000','pend','Pendiente'],['#1039','Comercial RL','$182.500','venc','Vencida'],['#1044','M. Soto','$24.900','pend','Pendiente']];
     var t=el('table','tbl');t.innerHTML='<tr><th>Factura</th><th>Cliente</th><th>Monto</th><th>Estado</th></tr>';data.forEach(function(r,i){var tr=el('tr');tr.innerHTML='<td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="pill '+r[3]+'" id="p'+i+'">'+r[4]+'</span></td>';t.appendChild(tr)});b.appendChild(t);
     var btn=el('button','btn','Activar cobranza automática');btn.style.marginTop='16px';b.appendChild(btn);var out=el('div');b.appendChild(out);
-    btn.onclick=function(){out.innerHTML='<div class="note-ok"><b>Recordatorios enviados:</b><br>«Hola, le recuerdo la factura que quedó pendiente. Si quiere la deja lista desde este enlace, es seguro.»</div>';
-      setTimeout(function(){['p0','p2'].forEach(function(id){var e=$('#'+id,b);e.className='pill paid';e.textContent='Pagado'})},1200);
-      setTimeout(function(){var e=$('#p1',b);e.className='pill paid';e.textContent='Pagado';out.innerHTML+='<div style="margin-top:14px;display:flex;gap:16px;align-items:baseline"><span class="big-n counter">$245.400</span><span style="font-size:.84rem;color:var(--muted)">cobrado esta semana,<br>sin perseguir a nadie</span></div>';},2400);btn.disabled=true;};
+    function pay(i){var e=$('#p'+i,b);if(e){e.className='pill paid';e.textContent='Pagado'}}
+    btn.onclick=function(){btn.disabled=true;
+      out.innerHTML='<div class="lbl">La cobranza sigue sola, con buen tono y sin que usted persiga a nadie</div><ul class="tl" id="tlc">'+
+        '<li id="c0"><span class="d">Día 0</span><span>«Hola, le recuerdo la factura #1042 que quedó pendiente. Si quiere, la deja lista desde este enlace seguro.»</span></li>'+
+        '<li id="c1"><span class="d">Día 0</span><span style="color:var(--green);font-weight:600">J. Pérez y M. Soto pagaron desde el enlace, sin llamadas.</span></li>'+
+        '<li id="c2"><span class="d">Día 3</span><span>«Hola, ¿alcanzó a ver la factura #1039? Cualquier duda le ayudo, sin apuro.»</span></li>'+
+        '<li id="c3"><span class="d">Día 4</span><span style="color:var(--green);font-weight:600">Comercial RL pagó la factura vencida.</span></li>'+
+        '</ul>';
+      var steps=[function(){},function(){pay(0);pay(2)},function(){},function(){pay(1);
+        out.innerHTML+='<div style="margin-top:14px;display:flex;gap:16px;align-items:baseline"><span class="big-n counter">$245.400</span><span style="font-size:.84rem;color:var(--muted)">cobrados: el 100% de la cartera<br>vencida, sin perseguir a nadie</span></div>';}];
+      ['c0','c1','c2','c3'].forEach(function(id,k){setTimeout(function(){var e=$('#'+id,b);if(e)e.classList.add('on');steps[k]()},600+k*1100)});};
   }
   function dPanel(b){
     var days=['lun','mar','mié','jue','vie','sáb','dom'];
